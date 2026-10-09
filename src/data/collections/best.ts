@@ -214,60 +214,6 @@ export const bestCollection: Category = {
       ]
     },
     {
-      "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern",
-    "isLimitedStock": true,
-      "name": "BEST 110 GRI HALI SPOR DESEN LACIVERT DETAYLI INCE PARLAK MAKINADA YIKANABILIR ANTIALERJIK MODERN",
-      "description": "Karmen Halı Best 110, spor desenlerinin modern bir yorumunu gri ve lacivert tonlarının şık uyumuyla sunar. Parlak dokusu ve ince yapısıyla her türlü iç mekâna zarif bir dokunuş yaparken, makinada yıkanabilir olması ile kullanım kolaylığı sağlar. Toz tutmayan özellikleriyle sağlıklı bir ortam sunarak evinizin havasını tazeler.",
-      "tags": [
-        "%100 Akrilik",
-        "Kolay Temizlenir"
-      ],
-      "variants": [
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v1",
-          "colorName": "Görsel 1",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_1.webp"
-        },
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v2",
-          "colorName": "Görsel 2",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_2.webp"
-        },
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v3",
-          "colorName": "Görsel 3",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_3.webp"
-        },
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v4",
-          "colorName": "Görsel 4",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_4.webp"
-        },
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v5",
-          "colorName": "Görsel 5",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_5.webp"
-        },
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v6",
-          "colorName": "Görsel 6",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_6.webp"
-        },
-        {
-          "id": "best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern-v7",
-          "colorName": "Görsel 7",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern/best-110-gri-hali-spor-desen-lacivert-detayli-ince-parlak-makinada-yikanabilir-antialerjik-modern_7.webp"
-        }
-      ]
-    },
-    {
       "id": "best-111-gri-hali-spor-desen-ince-parlak-makinada-yikanabilir-antialerjik-modern-salon-halisi",
       "name": "BEST 111 GRI HALI SPOR DESEN INCE PARLAK MAKINADA YIKANABILIR ANTIALERJIK MODERN SALON HALISI",
       "description": "Karmen Halı Best 111, spor desenleriyle modern ev dekorasyonuna canlılık katan, gri tonlarındaki zarif ve parlak bir halıdır. İnce yapısı, modern çizgileri ve makinada yıkanabilir özelliği ile hem estetik hem de kullanışlı bir çözüm sunar. Toz tutmayan yapısıyla her türlü iç mekânda sağlıklı bir kullanım sağlar.",
@@ -464,54 +410,6 @@ export const bestCollection: Category = {
           "colorName": "Görsel 6",
           "colorHex": "#7F8C8D",
           "imagePath": "/images/products/best/best-114/best-114_6.webp"
-        }
-      ]
-    },
-    {
-      "id": "best-115",
-    "isLimitedStock": true,
-      "name": "BEST 115",
-      "description": "BEST 115 premium carpet model.",
-      "tags": [
-        "%100 Akrilik",
-        "Kolay Temizlenir"
-      ],
-      "variants": [
-        {
-          "id": "best-115-v1",
-          "colorName": "Görsel 1",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-115/best-115_1.webp"
-        },
-        {
-          "id": "best-115-v2",
-          "colorName": "Görsel 2",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-115/best-115_2.webp"
-        },
-        {
-          "id": "best-115-v3",
-          "colorName": "Görsel 3",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-115/best-115_3.webp"
-        },
-        {
-          "id": "best-115-v4",
-          "colorName": "Görsel 4",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-115/best-115_4.webp"
-        },
-        {
-          "id": "best-115-v5",
-          "colorName": "Görsel 5",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-115/best-115_5.webp"
-        },
-        {
-          "id": "best-115-v6",
-          "colorName": "Görsel 6",
-          "colorHex": "#7F8C8D",
-          "imagePath": "/images/products/best/best-115/best-115_6.webp"
         }
       ]
     },

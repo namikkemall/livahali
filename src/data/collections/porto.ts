@@ -8,51 +8,6 @@ export const portoCollection: Category = {
   coverImage: "",
   products: [
   {
-    "id": "pp005y",
-    "isLimitedStock": true,
-    "name": "PP005Y",
-    description: "",
-    tags: ["Saten Tekstil"],
-    "variants": [
-      {
-        "id": "pp005y-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp005y/pp005y_1.webp"
-      },
-      {
-        "id": "pp005y-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp005y/pp005y_2.webp"
-      },
-      {
-        "id": "pp005y-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp005y/pp005y_3.webp"
-      },
-      {
-        "id": "pp005y-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp005y/pp005y_4.webp"
-      },
-      {
-        "id": "pp005y-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp005y/pp005y_5.webp"
-      },
-      {
-        "id": "pp005y-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp005y/pp005y_6.webp"
-      }
-    ]
-  },
-  {
     "id": "pp006p",
     "name": "PP006P",
     description: "",
@@ -445,51 +400,6 @@ export const portoCollection: Category = {
         "colorName": "Açı 6",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/porto/pp004p/pp004p_6.webp"
-      }
-    ]
-  },
-  {
-    "id": "pp004g",
-    "isLimitedStock": true,
-    "name": "PP004G",
-    description: "",
-    tags: ["Saten Tekstil"],
-    "variants": [
-      {
-        "id": "pp004g-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp004g/pp004g_1.webp"
-      },
-      {
-        "id": "pp004g-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp004g/pp004g_2.webp"
-      },
-      {
-        "id": "pp004g-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp004g/pp004g_3.webp"
-      },
-      {
-        "id": "pp004g-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp004g/pp004g_4.webp"
-      },
-      {
-        "id": "pp004g-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp004g/pp004g_5.webp"
-      },
-      {
-        "id": "pp004g-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/porto/pp004g/pp004g_6.webp"
       }
     ]
   },

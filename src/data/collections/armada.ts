@@ -434,51 +434,6 @@ export const armadaCollection: Category = {
         "imagePath": "/images/products/armada/ad008g/ad008g_4.webp"
       }
     ]
-  },
-  {
-    "id": "ad009s",
-    "isLimitedStock": true,
-    "name": "AD009S",
-    description: "",
-    tags: ["Tozu Yok", "Triko Akrilik", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "ad009s-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad009s/ad009s_1.webp"
-      },
-      {
-        "id": "ad009s-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad009s/ad009s_2.webp"
-      },
-      {
-        "id": "ad009s-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad009s/ad009s_3.webp"
-      },
-      {
-        "id": "ad009s-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad009s/ad009s_4.webp"
-      },
-      {
-        "id": "ad009s-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad009s/ad009s_5.webp"
-      },
-      {
-        "id": "ad009s-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad009s/ad009s_6.webp"
-      }
-    ]
   }
 ]
 };

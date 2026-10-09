@@ -8,51 +8,6 @@ export const quatroCollection: Category = {
   coverImage: "/images/products/quatro/qu015a/qu015a_1.webp",
   products: [
   {
-    "id": "qu013a",
-    "isLimitedStock": true,
-    "name": "QU013A",
-    description: "",
-    tags: ["Anti Alerjik", "Tozu Yok", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "qu013a-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu013a/qu013a_1.webp"
-      },
-      {
-        "id": "qu013a-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu013a/qu013a_2.webp"
-      },
-      {
-        "id": "qu013a-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu013a/qu013a_3.webp"
-      },
-      {
-        "id": "qu013a-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu013a/qu013a_4.webp"
-      },
-      {
-        "id": "qu013a-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu013a/qu013a_5.webp"
-      },
-      {
-        "id": "qu013a-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu013a/qu013a_6.webp"
-      }
-    ]
-  },
-  {
     "id": "qu014a",
     "name": "QU014A",
     description: "",
@@ -141,51 +96,6 @@ export const quatroCollection: Category = {
     ]
   },
   {
-    "id": "qua016",
-    "isLimitedStock": true,
-    "name": "QUA016",
-    description: "",
-    tags: ["Anti Alerjik", "Tozu Yok", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "qua016-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qua016/qua016_1.webp"
-      },
-      {
-        "id": "qua016-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qua016/qua016_2.webp"
-      },
-      {
-        "id": "qua016-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qua016/qua016_3.webp"
-      },
-      {
-        "id": "qua016-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qua016/qua016_4.webp"
-      },
-      {
-        "id": "qua016-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qua016/qua016_5.webp"
-      },
-      {
-        "id": "qua016-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qua016/qua016_6.webp"
-      }
-    ]
-  },
-  {
     "id": "qu017a",
     "name": "QU017A",
     description: "",
@@ -226,45 +136,6 @@ export const quatroCollection: Category = {
         "colorName": "Açı 6",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/quatro/qu017a/qu017a_6.webp"
-      }
-    ]
-  },
-  {
-    "id": "qu008a",
-    "isLimitedStock": true,
-    "name": "QU008A",
-    description: "",
-    tags: ["Anti Alerjik", "Tozu Yok", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "qu008a-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu008a/qu008a_1.webp"
-      },
-      {
-        "id": "qu008a-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu008a/qu008a_2.webp"
-      },
-      {
-        "id": "qu008a-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu008a/qu008a_3.webp"
-      },
-      {
-        "id": "qu008a-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu008a/qu008a_4.webp"
-      },
-      {
-        "id": "qu008a-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/quatro/qu008a/qu008a_5.webp"
       }
     ]
   },

@@ -9,9 +9,7 @@
 
 // ── Karmen Collections ──
 import { bestCollection } from "./best";
-import { cosmosCollection } from "./cosmos";
 import { darkCollection } from "./dark";
-import { decorCollection } from "./decor";
 import { diamenteCollection } from "./diamente";
 import { eleganceCollection } from "./elegance";
 import { elitCollection } from "./elit";
@@ -29,9 +27,7 @@ import { leonCollection } from "./leon";
 import { lookblackCollection } from "./look-black";
 import { lookclassicCollection } from "./look-classic";
 import { lookmodernCollection } from "./look-modern";
-import { loopCollection } from "./loop";
 import { lotusCollection } from "./lotus";
-import { lotusplusCollection } from "./lotus-plus";
 import { luxiaCollection } from "./luxia";
 import { matrisCollection } from "./matris";
 import { meritCollection } from "./merit";
@@ -72,9 +68,7 @@ import type { Category } from "../catalog";
 export const allCollections: Category[] = [
   // Karmen
   bestCollection,
-  cosmosCollection,
   darkCollection,
-  decorCollection,
   diamenteCollection,
   eleganceCollection,
   elitCollection,
@@ -92,9 +86,7 @@ export const allCollections: Category[] = [
   lookblackCollection,
   lookclassicCollection,
   lookmodernCollection,
-  loopCollection,
   lotusCollection,
-  lotusplusCollection,
   luxiaCollection,
   matrisCollection,
   meritCollection,

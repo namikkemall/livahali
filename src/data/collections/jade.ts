@@ -55,54 +55,6 @@ export const jadeCollection: Category = {
     ]
   },
   {
-    "id": "jade-jd002g",
-    "isLimitedStock": true,
-    "name": "JADE JD002G",
-    "description": "Zamansız gri tonlarının modern desenlerle birleştiği Jade JD002G, dekorasyona sade ve zarif bir dokunuş katıyor. Triko akrilik yapısı ile dayanıklılık ve konforu bir araya getirirken, doğal pamuk tabanı ile kaymaz ve sağlıklı bir kullanım sunar. Özellikle salon ve koridor gibi sık kullanılan alanlar için ideal bir seçimdir",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "jade-jd002g-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd002g/jade-jd002g_1.webp"
-      },
-      {
-        "id": "jade-jd002g-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd002g/jade-jd002g_2.webp"
-      },
-      {
-        "id": "jade-jd002g-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd002g/jade-jd002g_3.webp"
-      },
-      {
-        "id": "jade-jd002g-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd002g/jade-jd002g_4.webp"
-      },
-      {
-        "id": "jade-jd002g-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd002g/jade-jd002g_5.webp"
-      },
-      {
-        "id": "jade-jd002g-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd002g/jade-jd002g_6.webp"
-      }
-    ]
-  },
-  {
     "id": "jade-jd003g",
     "name": "JADE JD003G",
     "description": "Modern çizgilerin zarif bir form kazandığı Jade JD003G, evinizin her köşesinde sofistike bir atmosfer yaratır. Gri zemin üzerine tasarlanmış modern çerçeve deseni, dekorasyon stilinize şıklık katar. Triko akrilik yapısı sayesinde ekstra yumuşaklık sunarken, pamuk tabanı sayesinde kaymaz ve sağlıklı bir kullanım sağlar. Konforu ve estetiği aynı anda arayanlar için ideal!",
@@ -385,54 +337,6 @@ export const jadeCollection: Category = {
     ]
   },
   {
-    "id": "jade-jd014w",
-    "isLimitedStock": true,
-    "name": "JADE JD014W",
-    "description": "Zarif beyaz zemin üzerinde modern desenlerle süslenen Jade JD014W, evinizin atmosferine ferahlık ve stil katar. Triko akrilik yüzey, ekstra yumuşaklık sunarken; pamuklu kaymaz tabanı, her zeminde güvenli kullanım sağlar. Hem dekoratif hem de konforlu bir halı arayanlar için harika bir tercih!",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "jade-jd014w-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd014w/jade-jd014w_1.webp"
-      },
-      {
-        "id": "jade-jd014w-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd014w/jade-jd014w_2.webp"
-      },
-      {
-        "id": "jade-jd014w-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd014w/jade-jd014w_3.webp"
-      },
-      {
-        "id": "jade-jd014w-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd014w/jade-jd014w_4.webp"
-      },
-      {
-        "id": "jade-jd014w-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd014w/jade-jd014w_5.webp"
-      },
-      {
-        "id": "jade-jd014w-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd014w/jade-jd014w_6.webp"
-      }
-    ]
-  },
-  {
     "id": "jade-jd007b",
     "name": "JADE JD007B",
     "description": "Zarif bej tonları ve modern çerçeve desenleriyle öne çıkan Jade JD007B, hem sade hem de şık dekorasyon arayanlar için ideal bir seçim! Triko akrilik yüzeyi sayesinde yumuşak ve konforlu bir zemin sunarken, pamuklu kaymaz tabanı ile her adımda güven verir. Modern ev stilinize sıcak bir dokunuş katar.",
@@ -523,54 +427,6 @@ export const jadeCollection: Category = {
         "colorName": "Görsel 6",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/jade/jade-jd010g/jade-jd010g_6.webp"
-      }
-    ]
-  },
-  {
-    "id": "jade-jd011b",
-    "isLimitedStock": true,
-    "name": "JADE JD011B",
-    "description": "Saf beyaz rengi ve modern geometrik desenleriyle Jade JD011B, evinizin atmosferine ferahlık ve şıklık getirir. Triko akrilik yüzeyi ekstra yumuşaklık sunarken, pamuk tabanı ve kaymaz yapısı ile güvenli kullanım sağlar. Her adımda konfor hissi veren, aynı zamanda estetik bir dekoratif öğedir.",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "jade-jd011b-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd011b/jade-jd011b_1.webp"
-      },
-      {
-        "id": "jade-jd011b-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd011b/jade-jd011b_2.webp"
-      },
-      {
-        "id": "jade-jd011b-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd011b/jade-jd011b_3.webp"
-      },
-      {
-        "id": "jade-jd011b-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd011b/jade-jd011b_4.webp"
-      },
-      {
-        "id": "jade-jd011b-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd011b/jade-jd011b_5.webp"
-      },
-      {
-        "id": "jade-jd011b-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd011b/jade-jd011b_6.webp"
       }
     ]
   },
@@ -712,54 +568,6 @@ export const jadeCollection: Category = {
         "colorName": "Görsel 6",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/jade/jade-jd015w/jade-jd015w_6.webp"
-      }
-    ]
-  },
-  {
-    "id": "jade-jd016b",
-    "isLimitedStock": true,
-    "name": "JADE JD016B",
-    "description": "Modern geometrik desenlerle bezenmiş bej zeminli Jade JD016B, sıcak ve şık bir atmosfer yaratmak isteyenler için ideal tercihtir. Triko akrilik yüzeyi ekstra yumuşaklık sunarken, pamuklu kaymaz tabanıyla hem güven hem de sağlamlık sağlar. Dekorasyonunuza doğal uyum katarken rahatlığı da elden bırakmaz.",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "jade-jd016b-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd016b/jade-jd016b_1.webp"
-      },
-      {
-        "id": "jade-jd016b-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd016b/jade-jd016b_2.webp"
-      },
-      {
-        "id": "jade-jd016b-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd016b/jade-jd016b_3.webp"
-      },
-      {
-        "id": "jade-jd016b-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd016b/jade-jd016b_4.webp"
-      },
-      {
-        "id": "jade-jd016b-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd016b/jade-jd016b_5.webp"
-      },
-      {
-        "id": "jade-jd016b-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/jade/jade-jd016b/jade-jd016b_6.webp"
       }
     ]
   }

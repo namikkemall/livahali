@@ -167,60 +167,6 @@ export const sumerCollection: Category = {
     ]
   },
   {
-    "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor",
-    "isLimitedStock": true,
-    "name": "SUMER SM008A GRI BEYAZ CIZGI DESEN HALI DEKORATIF MODERN TOZUYOK SALON HALISI KORIDOR",
-    "description": "SUMER SM008A GRI BEYAZ CIZGI DESEN HALI DEKORATIF MODERN TOZUYOK SALON HALISI KORIDOR premium carpet model.",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_1.webp"
-      },
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_2.webp"
-      },
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_3.webp"
-      },
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_4.webp"
-      },
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_5.webp"
-      },
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_6.webp"
-      },
-      {
-        "id": "sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor-v7",
-        "colorName": "Görsel 7",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor/sumer-sm008a-gri-beyaz-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor_7.webp"
-      }
-    ]
-  },
-  {
     "id": "sumer-sm008g-gri-antrasit-cizgi-desen-hali-dekoratif-modern-tozuyok-salon-halisi-koridor",
     "name": "SUMER SM008G GRI ANTRASIT CIZGI DESEN HALI DEKORATIF MODERN TOZUYOK SALON HALISI KORIDOR",
     "description": "SUMER SM008G GRI ANTRASIT CIZGI DESEN HALI DEKORATIF MODERN TOZUYOK SALON HALISI KORIDOR premium carpet model.",
@@ -433,60 +379,6 @@ export const sumerCollection: Category = {
     ]
   },
   {
-    "id": "sumer-sm014g",
-    "isLimitedStock": true,
-    "name": "SUMER SM014G",
-    "description": "SUMER SM014G premium carpet model.",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "sumer-sm014g-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_1.webp"
-      },
-      {
-        "id": "sumer-sm014g-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_2.webp"
-      },
-      {
-        "id": "sumer-sm014g-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_3.webp"
-      },
-      {
-        "id": "sumer-sm014g-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_4.webp"
-      },
-      {
-        "id": "sumer-sm014g-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_5.webp"
-      },
-      {
-        "id": "sumer-sm014g-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_6.webp"
-      },
-      {
-        "id": "sumer-sm014g-v7",
-        "colorName": "Görsel 7",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm014g/sumer-sm014g_7.webp"
-      }
-    ]
-  },
-  {
     "id": "sumer-sm015a",
     "name": "SUMER SM015A",
     "description": "Sümer SM015A; krem rengi ve modern çizgi deseni ile salon, mutfak ve günlük yaşam alanlarında ferah bir görünüm sunar. Bükümlü polyester + pamuk karışımlı dokusu günlük kullanım için dengeli bir yapı hedefler; pamuk tabanı ise zeminde toparlayıcı bir duruş sağlar.",
@@ -536,60 +428,6 @@ export const sumerCollection: Category = {
         "colorName": "Görsel 7",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/sumer/sumer-sm015a/sumer-sm015a_7.webp"
-      }
-    ]
-  },
-  {
-    "id": "sumer-sm011a",
-    "isLimitedStock": true,
-    "name": "SUMER SM011A",
-    "description": "Sümer SM011A halı, krem rengi zemin üzerine işlenmiş renkli geometrik desenleriyle modern dekorasyon tutkunlarının gözdesi olmaya aday. yapısıyla sağlıklı bir yaşam alanı sunan bu halı, yüksek kaliteli malzemelerden üretilmiş olup dayanıklılığı ve kolay bakım özellikleriyle dikkat çeker. Şıklığı ve işlevselliği bir arada arayanlar için tasarlandı.",
-    "tags": [
-      "%100 Akrilik",
-      "Kolay Temizlenir"
-    ],
-    "variants": [
-      {
-        "id": "sumer-sm011a-v1",
-        "colorName": "Görsel 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_1.webp"
-      },
-      {
-        "id": "sumer-sm011a-v2",
-        "colorName": "Görsel 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_2.webp"
-      },
-      {
-        "id": "sumer-sm011a-v3",
-        "colorName": "Görsel 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_3.webp"
-      },
-      {
-        "id": "sumer-sm011a-v4",
-        "colorName": "Görsel 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_4.webp"
-      },
-      {
-        "id": "sumer-sm011a-v5",
-        "colorName": "Görsel 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_5.webp"
-      },
-      {
-        "id": "sumer-sm011a-v6",
-        "colorName": "Görsel 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_6.webp"
-      },
-      {
-        "id": "sumer-sm011a-v7",
-        "colorName": "Görsel 7",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/sumer/sumer-sm011a/sumer-sm011a_7.webp"
       }
     ]
   }
