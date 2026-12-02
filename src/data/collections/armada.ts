@@ -96,50 +96,6 @@ export const armadaCollection: Category = {
     ]
   },
   {
-    "id": "ad002s",
-    "name": "AD002S",
-    description: "",
-    tags: ["Tozu Yok", "Triko Akrilik", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "ad002s-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad002s/ad002s_1.webp"
-      },
-      {
-        "id": "ad002s-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad002s/ad002s_2.webp"
-      },
-      {
-        "id": "ad002s-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad002s/ad002s_3.webp"
-      },
-      {
-        "id": "ad002s-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad002s/ad002s_4.webp"
-      },
-      {
-        "id": "ad002s-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad002s/ad002s_5.webp"
-      },
-      {
-        "id": "ad002s-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad002s/ad002s_6.webp"
-      }
-    ]
-  },
-  {
     "id": "ad003g",
     "name": "AD003G",
     description: "",
@@ -184,94 +140,6 @@ export const armadaCollection: Category = {
     ]
   },
   {
-    "id": "ad003y",
-    "name": "AD003Y",
-    description: "",
-    tags: ["Tozu Yok", "Triko Akrilik", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "ad003y-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad003y/ad003y_1.webp"
-      },
-      {
-        "id": "ad003y-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad003y/ad003y_2.webp"
-      },
-      {
-        "id": "ad003y-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad003y/ad003y_3.webp"
-      },
-      {
-        "id": "ad003y-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad003y/ad003y_4.webp"
-      },
-      {
-        "id": "ad003y-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad003y/ad003y_5.webp"
-      },
-      {
-        "id": "ad003y-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad003y/ad003y_6.webp"
-      }
-    ]
-  },
-  {
-    "id": "ad004y",
-    "name": "AD004Y",
-    description: "",
-    tags: ["Tozu Yok", "Triko Akrilik", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "ad004y-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad004y/ad004y_1.webp"
-      },
-      {
-        "id": "ad004y-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad004y/ad004y_2.webp"
-      },
-      {
-        "id": "ad004y-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad004y/ad004y_3.webp"
-      },
-      {
-        "id": "ad004y-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad004y/ad004y_4.webp"
-      },
-      {
-        "id": "ad004y-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad004y/ad004y_5.webp"
-      },
-      {
-        "id": "ad004y-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad004y/ad004y_6.webp"
-      }
-    ]
-  },
-  {
     "id": "ad005t",
     "name": "AD005T",
     description: "",
@@ -312,50 +180,6 @@ export const armadaCollection: Category = {
         "colorName": "Açı 6",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/armada/ad005t/ad005t_6.webp"
-      }
-    ]
-  },
-  {
-    "id": "ad006t",
-    "name": "AD006T",
-    description: "",
-    tags: ["Tozu Yok", "Triko Akrilik", "Pamuk Taban", "Daire", "Oval", "Spor Saçak", "Overlok", "Katlama", "Rulo Kesim", "Saten Tekstil"],
-    "variants": [
-      {
-        "id": "ad006t-v1",
-        "colorName": "Açı 1",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad006t/ad006t_1.webp"
-      },
-      {
-        "id": "ad006t-v2",
-        "colorName": "Açı 2",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad006t/ad006t_2.webp"
-      },
-      {
-        "id": "ad006t-v3",
-        "colorName": "Açı 3",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad006t/ad006t_3.webp"
-      },
-      {
-        "id": "ad006t-v4",
-        "colorName": "Açı 4",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad006t/ad006t_4.webp"
-      },
-      {
-        "id": "ad006t-v5",
-        "colorName": "Açı 5",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad006t/ad006t_5.webp"
-      },
-      {
-        "id": "ad006t-v6",
-        "colorName": "Açı 6",
-        "colorHex": "#7F8C8D",
-        "imagePath": "/images/products/armada/ad006t/ad006t_6.webp"
       }
     ]
   },

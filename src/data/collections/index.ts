@@ -9,7 +9,6 @@
 
 // ── Karmen Collections ──
 import { bestCollection } from "./best";
-import { darkCollection } from "./dark";
 import { diamenteCollection } from "./diamente";
 import { eleganceCollection } from "./elegance";
 import { elitCollection } from "./elit";
@@ -27,24 +26,19 @@ import { leonCollection } from "./leon";
 import { lookblackCollection } from "./look-black";
 import { lookclassicCollection } from "./look-classic";
 import { lookmodernCollection } from "./look-modern";
-import { lotusCollection } from "./lotus";
 import { luxiaCollection } from "./luxia";
 import { matrisCollection } from "./matris";
 import { meritCollection } from "./merit";
 import { mihenkCollection } from "./mihenk";
-import { sumerCollection } from "./sumer";
 import { tokyoCollection } from "./tokyo";
 import { trendCollection } from "./trend";
-import { truvaCollection } from "./truva";
 import { viskonaCollection } from "./viskona";
 import { vogueCollection } from "./vogue";
-import { woolCollection } from "./wool";
 import { zeenCollection } from "./zeen";
 
 // ── Saten Collections ──
 import { armadaCollection } from "./armada";
 import { armonyCollection } from "./armony";
-import { crownCollection } from "./crown";
 import { effectCollection } from "./effect";
 import { feelCollection } from "./feel";
 import { fesaneCollection } from "./fesane";
@@ -52,13 +46,10 @@ import { loyaCollection } from "./loya";
 import { moonCollection } from "./moon";
 import { ottowaCollection } from "./ottowa";
 import { portoCollection } from "./porto";
-import { quatroCollection } from "./quatro";
 import { satensisalCollection } from "./saten-sisal";
 import { scalaCollection } from "./scala";
 import { solosCollection } from "./solos";
-import { stepCollection } from "./step";
 import { stenaCollection } from "./stena";
-import { tabloCollection } from "./tablo";
 import { tioraCollection } from "./tiora";
 import { vistaCollection } from "./vista";
 
@@ -68,7 +59,6 @@ import type { Category } from "../catalog";
 export const allCollections: Category[] = [
   // Karmen
   bestCollection,
-  darkCollection,
   diamenteCollection,
   eleganceCollection,
   elitCollection,
@@ -86,23 +76,18 @@ export const allCollections: Category[] = [
   lookblackCollection,
   lookclassicCollection,
   lookmodernCollection,
-  lotusCollection,
   luxiaCollection,
   matrisCollection,
   meritCollection,
   mihenkCollection,
-  sumerCollection,
   tokyoCollection,
   trendCollection,
-  truvaCollection,
   viskonaCollection,
   vogueCollection,
-  woolCollection,
   zeenCollection,
   // Saten
   armadaCollection,
   armonyCollection,
-  crownCollection,
   effectCollection,
   feelCollection,
   fesaneCollection,
@@ -110,13 +95,10 @@ export const allCollections: Category[] = [
   moonCollection,
   ottowaCollection,
   portoCollection,
-  quatroCollection,
   satensisalCollection,
   scalaCollection,
   solosCollection,
-  stepCollection,
   stenaCollection,
-  tabloCollection,
   tioraCollection,
   vistaCollection,
 ].sort((a, b) => a.title.localeCompare(b.title));
