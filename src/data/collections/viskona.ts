@@ -3,6 +3,7 @@ import type { Category } from "../catalog";
 export const viskonaCollection: Category = {
   id: "viskona",
   brand: 'karmen',
+  isSilk: true,
   title: "VISKONA Serisi",
   description: "Premium catalog items extracted automatically.",
   products: [

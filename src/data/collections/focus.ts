@@ -294,6 +294,100 @@ export const focusCollection: Category = {
         "imagePath": "/images/products/focus/focus-fo006a/focus-fo006a_6.webp"
       }
     ]
+  },
+  {
+    "id": "focus-fo003a",
+    "name": "FOCUS FO003A",
+    "description": "FOCUS FO003A premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "focus-fo003a-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo003a/focus-fo003a_1.webp"
+      },
+      {
+        "id": "focus-fo003a-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo003a/focus-fo003a_2.webp"
+      },
+      {
+        "id": "focus-fo003a-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo003a/focus-fo003a_3.webp"
+      },
+      {
+        "id": "focus-fo003a-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo003a/focus-fo003a_4.webp"
+      },
+      {
+        "id": "focus-fo003a-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo003a/focus-fo003a_5.webp"
+      },
+      {
+        "id": "focus-fo003a-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo003a/focus-fo003a_6.webp"
+      }
+    ]
+  },
+  {
+    "id": "focus-fo005j",
+    "name": "FOCUS FO005J",
+    "description": "FOCUS FO005J premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "focus-fo005j-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo005j/focus-fo005j_1.webp"
+      },
+      {
+        "id": "focus-fo005j-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo005j/focus-fo005j_2.webp"
+      },
+      {
+        "id": "focus-fo005j-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo005j/focus-fo005j_3.webp"
+      },
+      {
+        "id": "focus-fo005j-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo005j/focus-fo005j_4.webp"
+      },
+      {
+        "id": "focus-fo005j-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo005j/focus-fo005j_5.webp"
+      },
+      {
+        "id": "focus-fo005j-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/focus/focus-fo005j/focus-fo005j_6.webp"
+      }
+    ]
   }
 ]
 };

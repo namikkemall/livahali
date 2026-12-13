@@ -570,6 +570,100 @@ export const zeenCollection: Category = {
         "imagePath": "/images/products/zeen/zeen-ze003r-ozel-olcu-kesme-hali/zeen-ze003r-ozel-olcu-kesme-hali_6.webp"
       }
     ]
+  },
+  {
+    "id": "zeen-ze001b-ozel-olcu-kesme-hali",
+    "name": "ZEEN ZE001B OZEL OLCU KESME HALI",
+    "description": "ZEEN ZE001B OZEL OLCU KESME HALI premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "zeen-ze001b-ozel-olcu-kesme-hali-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze001b-ozel-olcu-kesme-hali/zeen-ze001b-ozel-olcu-kesme-hali_1.webp"
+      },
+      {
+        "id": "zeen-ze001b-ozel-olcu-kesme-hali-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze001b-ozel-olcu-kesme-hali/zeen-ze001b-ozel-olcu-kesme-hali_2.webp"
+      },
+      {
+        "id": "zeen-ze001b-ozel-olcu-kesme-hali-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze001b-ozel-olcu-kesme-hali/zeen-ze001b-ozel-olcu-kesme-hali_3.webp"
+      },
+      {
+        "id": "zeen-ze001b-ozel-olcu-kesme-hali-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze001b-ozel-olcu-kesme-hali/zeen-ze001b-ozel-olcu-kesme-hali_4.webp"
+      },
+      {
+        "id": "zeen-ze001b-ozel-olcu-kesme-hali-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze001b-ozel-olcu-kesme-hali/zeen-ze001b-ozel-olcu-kesme-hali_5.webp"
+      },
+      {
+        "id": "zeen-ze001b-ozel-olcu-kesme-hali-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze001b-ozel-olcu-kesme-hali/zeen-ze001b-ozel-olcu-kesme-hali_6.webp"
+      }
+    ]
+  },
+  {
+    "id": "zeen-ze002w-ozel-olcu-kesme-hali",
+    "name": "ZEEN ZE002W OZEL OLCU KESME HALI",
+    "description": "ZEEN ZE002W OZEL OLCU KESME HALI premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "zeen-ze002w-ozel-olcu-kesme-hali-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze002w-ozel-olcu-kesme-hali/zeen-ze002w-ozel-olcu-kesme-hali_1.webp"
+      },
+      {
+        "id": "zeen-ze002w-ozel-olcu-kesme-hali-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze002w-ozel-olcu-kesme-hali/zeen-ze002w-ozel-olcu-kesme-hali_2.webp"
+      },
+      {
+        "id": "zeen-ze002w-ozel-olcu-kesme-hali-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze002w-ozel-olcu-kesme-hali/zeen-ze002w-ozel-olcu-kesme-hali_3.webp"
+      },
+      {
+        "id": "zeen-ze002w-ozel-olcu-kesme-hali-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze002w-ozel-olcu-kesme-hali/zeen-ze002w-ozel-olcu-kesme-hali_4.webp"
+      },
+      {
+        "id": "zeen-ze002w-ozel-olcu-kesme-hali-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze002w-ozel-olcu-kesme-hali/zeen-ze002w-ozel-olcu-kesme-hali_5.webp"
+      },
+      {
+        "id": "zeen-ze002w-ozel-olcu-kesme-hali-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/zeen/zeen-ze002w-ozel-olcu-kesme-hali/zeen-ze002w-ozel-olcu-kesme-hali_6.webp"
+      }
+    ]
   }
 ]
 };

@@ -9,6 +9,7 @@ import { allCollections } from "../../data/collections";
 
 const karmenCount = allCollections.filter((c) => c.brand === "karmen").length;
 const satenCount = allCollections.filter((c) => c.brand === "saten").length;
+const ipekCount = allCollections.filter((c) => c.isSilk).length;
 
 /** Build a searchable keyword string for a collection (lowercased Turkish).
  *  Splits hyphenated slugs into individual words so that
@@ -16,6 +17,7 @@ const satenCount = allCollections.filter((c) => c.brand === "saten").length;
 function buildKeywords(cat: typeof allCollections[0]): string {
   const raw = [
     cat.title, cat.id, cat.description,
+    cat.isSilk ? "ipek serisi ipek halı" : "",
     ...cat.products.map(p => p.name),
     ...cat.products.map(p => p.id),
     ...cat.products.flatMap(p => p.tags),
@@ -68,6 +70,14 @@ function buildKeywords(cat: typeof allCollections[0]): string {
           >
             Saten Tekstil
             <span class="ml-1.5 text-xs opacity-70">({satenCount})</span>
+          </button>
+          <button
+            type="button"
+            data-filter="ipek"
+            class="brand-tab rounded-(--radius-pill) border border-outline px-5 py-2 text-sm font-semibold text-on-surface-muted transition-all duration-200 hover:border-accent/50 hover:text-accent cursor-pointer"
+          >
+            İpek Serisi
+            <span class="ml-1.5 text-xs opacity-70">({ipekCount})</span>
           </button>
         </div>
 
@@ -123,7 +133,7 @@ function buildKeywords(cat: typeof allCollections[0]): string {
             }
             
             // 2. Add document attribute to hide wrong cards via CSS
-            if (filter === "saten" || filter === "karmen") {
+            if (filter === "saten" || filter === "karmen" || filter === "ipek") {
               document.documentElement.setAttribute('data-initial-filter', filter);
             }
           } catch (e) {}
@@ -134,6 +144,9 @@ function buildKeywords(cat: typeof allCollections[0]): string {
           display: none !important;
         }
         html[data-initial-filter="karmen"] #collections-grid > a:not([data-brand="karmen"]) {
+          display: none !important;
+        }
+        html[data-initial-filter="ipek"] #collections-grid > a:not([data-silk="true"]) {
           display: none !important;
         }
       </style>
@@ -151,6 +164,7 @@ function buildKeywords(cat: typeof allCollections[0]): string {
                 coverImage={coverImage}
                 productCount={cat.products.length}
                 brand={cat.brand}
+                isSilk={cat.isSilk}
                 keywords={buildKeywords(cat)}
               />
             );
@@ -207,7 +221,10 @@ function buildKeywords(cat: typeof allCollections[0]): string {
 
         const isMatch = (card: HTMLAnchorElement): boolean => {
           const brand = card.dataset.brand || "";
-          const brandOk = currentFilter === "all" || brand === currentFilter;
+          const isSilk = card.dataset.silk === "true";
+          const brandOk =
+            currentFilter === "all" ||
+            (currentFilter === "ipek" ? isSilk : brand === currentFilter);
           if (!brandOk) return false;
           if (!qRe) return true;
           const title = card.dataset.title || "";

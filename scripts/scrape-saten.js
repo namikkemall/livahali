@@ -150,6 +150,7 @@ async function scrapeCollection(browser, collectionSlug, pageUrl) {
 export const ${collectionSlug.replace(/[^a-zA-Z0-9]/g, '')}Collection: Category = {
   id: "${collectionSlug}",
   title: "${collectionSlug.toUpperCase().replace(/-/g, ' ')} Serisi",
+  brand: 'saten',
   description: "Saten Textile premium catalog items extracted automatically.",
   products: ${JSON.stringify(productsArray, null, 2)}
 };`;
@@ -202,17 +203,24 @@ async function runPipeline() {
 
       const cleanSlug = relativeHref.replace('/tr/', '').replace(/\/$/, '').toLowerCase().trim();
 
-      // Statik/Gereksiz sayfaları filtrele
+      // Statik/Gereksiz sayfaları + Web'e Özel + üretimden kalkan serileri filtrele
       const utilityAndFilters = [
         'koleksiyonlar', 'iletisim', 'hakkimizda', 'kurumsal', 'giris', 'kayit', 'hesabim',
-        'blog', 'anasayfa', 'kvkk', 'cerez-politikasi', 'gizlilik-politikasi'
+        'blog', 'anasayfa', 'kvkk', 'cerez-politikasi', 'gizlilik-politikasi',
+        'belgeler', 'kullanim-talimatlari',
+        // Discontinued collections — DO NOT RE-ADD
+        'crown', 'pixel', 'quatro', 'step', 'tablo', 'wonder'
       ];
       if (utilityAndFilters.includes(cleanSlug) || cleanSlug.includes('/') || !cleanSlug) continue;
+      if (cleanSlug.includes('web-ozel') || cleanSlug.includes('webe-ozel')) continue;
       if (seenSlugs.has(cleanSlug)) continue;
+
+      const normalizedSlug = cleanSlug.replace(/-\d+$/, '');
+      if (utilityAndFilters.includes(normalizedSlug)) continue;
 
       seenSlugs.add(cleanSlug);
       discoveredCollections.push({
-        slug: cleanSlug,
+        slug: normalizedSlug,
         url: `${BASE_URL}/tr/${cleanSlug}`
       });
     }

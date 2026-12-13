@@ -87,10 +87,11 @@ async function scrapeCollection(browser, collectionSlug, pageUrl) {
 
         // Capture links containing the slug/first-word and ending in a number (or ending in urun-incele) or product code
         const baseUrl = 'https://karmenhali.com';
+        const noHyphenSlug = slug.replace(/-/g, '');
         const isProductUrl = cleanHref.startsWith(baseUrl) && 
                              cleanHref !== `${baseUrl}/${slug}` && 
                              cleanHref !== `${baseUrl}/${slug}/` && 
-                             (cleanHref.includes(`/${slug}-`) || cleanHref.includes(`/${firstWord}-`));
+                             (cleanHref.includes(`/${slug}-`) || cleanHref.includes(`/${firstWord}-`) || cleanHref.includes(`/${noHyphenSlug}-`));
 
         if (isProductUrl) {
           let name = a.innerText.trim();
@@ -158,9 +159,10 @@ async function scrapeCollection(browser, collectionSlug, pageUrl) {
         for (const imgInfo of variantImages) {
           if (!imgInfo.rawSrc || imgInfo.rawSrc.includes('placeholder') || imgInfo.rawSrc.startsWith('data:image')) continue;
 
-          const absoluteImgUrl = imgInfo.rawSrc.startsWith('http') 
-            ? imgInfo.rawSrc 
-            : `${BASE_URL.replace(/\/$/, '')}/${imgInfo.rawSrc.replace(/^\//, '')}`;
+          const rawUrl = imgInfo.rawSrc.replace(/\/cdn-cgi\/image\/width=\d+/i, '/cdn-cgi/image/width=1000');
+          const absoluteImgUrl = rawUrl.startsWith('http') 
+            ? rawUrl 
+            : `${BASE_URL.replace(/\/$/, '')}/${rawUrl.replace(/^\//, '')}`;
 
           const ext = path.extname(absoluteImgUrl).split('?')[0] || '.jpg';
           
@@ -217,6 +219,7 @@ async function scrapeCollection(browser, collectionSlug, pageUrl) {
 export const ${collectionSlug.replace(/[^a-zA-Z0-9]/g, '')}Collection: Category = {
   id: "${collectionSlug}",
   title: "${collectionSlug.toUpperCase().replace(/-/g, ' ')} Serisi",
+  brand: 'karmen',
   description: "Premium catalog items extracted automatically.",
   products: ${JSON.stringify(productsArray, null, 2)}
 };`;
@@ -282,7 +285,12 @@ async function runPipeline() {
         'odeme', 'kargo', 'magazalarimiz', 'tum-urunler', 'basinda-biz', 'faydali-bilgiler',
         'belgeler', 'kullanim-talimatlari', 'iptal-iade-kosullari', 'guvenlik-gizlilik-politikasi',
         'mesafeli-satis-sozlesmesi', 'bilgi-guvenligi-politikamiz', 'renkler', 'tarzlar', 'odalar',
-        'cok-satanlar', 'yeni-urunleri', 'ozel-olcu', 'outlet-cesitleri'
+        'cok-satanlar', 'yeni-urunleri', 'ozel-olcu', 'outlet-cesitleri',
+        // Web'e Özel collections — STRICTLY EXCLUDED
+        'konfor', 'london', 'alpi', 'fabay', 'humble', 'lyka', 'web-ozel-halilar',
+        // Discontinued collections — DO NOT RE-ADD
+        'art', 'dark', 'decor', 'farah', 'fresco', 'loop', 'lotus', 'lotus-plus',
+        'marvel', 'nexus', 'post-touch', 'silva', 'sumer', 'truva', 'wool', 'zenith'
       ];
       if (utilityAndFilters.includes(cleanSlug)) continue;
       if (cleanSlug.endsWith('lar') || cleanSlug.endsWith('ler') || cleanSlug.endsWith('si')) continue;
@@ -296,14 +304,33 @@ async function runPipeline() {
       });
     }
 
+    // Also inspect /web-ozel-halilar and navigation labels for any dynamically marked Web'e Özel collections
+    const webOzelMenuSlugs = await page.evaluate(() => {
+      const blocked = [];
+      document.querySelectorAll('a[href]').forEach(a => {
+        const txt = (a.innerText || a.getAttribute('title') || '').toLocaleLowerCase('tr');
+        const href = (a.getAttribute('href') || '').split('?')[0].replace(/^\//, '').replace(/\/$/, '').toLowerCase();
+        if (href && (txt.includes("web'e özel") || txt.includes('web özel') || txt.includes('web ozel'))) {
+          blocked.push(href.replace('-hali-koleksiyonu', '').replace('-koleksiyonu', ''));
+        }
+      });
+      return blocked;
+    });
+    const blockedSet = new Set(webOzelMenuSlugs);
+    const filteredDiscovered = discoveredCollections.filter(c => !blockedSet.has(c.slug));
+
     await page.close();
     await context.close();
 
     // Handle single category override
-    let collectionsToProcess = discoveredCollections;
+    let collectionsToProcess = filteredDiscovered;
     if (targetArg) {
       const cleanTargetArg = targetArg.toLowerCase().trim();
-      collectionsToProcess = discoveredCollections.filter(item => item.slug === cleanTargetArg);
+      if (blockedSet.has(cleanTargetArg) || ['konfor', 'london', 'alpi', 'fabay', 'humble', 'lyka', 'web-ozel-halilar'].includes(cleanTargetArg)) {
+        console.error(`⛔ "${cleanTargetArg}" Web'e Özel koleksiyonudur — kesinlikle eklenmez!`);
+        process.exit(1);
+      }
+      collectionsToProcess = filteredDiscovered.filter(item => item.slug === cleanTargetArg);
       if (collectionsToProcess.length === 0) {
         console.log(`⚠️ Belirtilen koleksiyon (${cleanTargetArg}) listede bulunamadı. Hub harici doğrudan gidiliyor...`);
         collectionsToProcess = [{

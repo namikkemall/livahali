@@ -18,10 +18,11 @@ interface Props {
   coverImage: string;
   productCount: number;
   brand: 'karmen' | 'saten';
+  isSilk?: boolean;
   keywords?: string;
 }
 
-const { id, title, description, coverImage, productCount, brand, keywords } = Astro.props;
+const { id, title, description, coverImage, productCount, brand, isSilk = false, keywords } = Astro.props;
 
 const brandLogo = brand === 'saten'
   ? '/images/logos/satenhali.png'
@@ -36,6 +37,7 @@ const brandBg = brand === 'saten'
   href={`/catalog/${id}/`}
   class="group block overflow-hidden rounded-(--radius-card) border border-outline bg-surface shadow-[0_4px_16px_rgba(37,33,30,0.06)] hover:shadow-[0_12px_24px_rgba(37,33,30,0.12)] hover:border-accent transition-all duration-300"
   data-brand={brand}
+  data-silk={isSilk ? 'true' : 'false'}
   data-title={title.toLocaleLowerCase('tr')}
   data-keywords={keywords}
 >
@@ -50,12 +52,21 @@ const brandBg = brand === 'saten'
       onerror="this.style.display='none'; this.parentElement.classList.add('img-placeholder');"
     />
 
-    <!-- Product count badge -->
-    <span
-      class="absolute right-3 top-3 rounded-(--radius-pill) bg-surface-dim/70 px-2.5 py-1 text-[11px] font-semibold text-on-surface-muted backdrop-blur-sm"
-    >
-      {productCount} ürün
-    </span>
+    <!-- Product count & İpek badges -->
+    <div class="absolute right-3 top-3 flex flex-col items-end gap-1.5">
+      <span
+        class="rounded-(--radius-pill) bg-surface-dim/85 px-2.5 py-1 text-[11px] font-semibold text-on-surface-muted backdrop-blur-sm"
+      >
+        {productCount} ürün
+      </span>
+      {isSilk && (
+        <span
+          class="inline-flex items-center rounded border border-[#E4CD8C]/45 bg-[#161412]/90 px-2 py-0.5 text-[10px] font-bold tracking-wider text-[#E4CD8C] uppercase backdrop-blur-sm"
+        >
+          İpek Serisi
+        </span>
+      )}
+    </div>
     <!-- Brand logo (top-left corner) -->
     <div class="absolute left-3 top-3 rounded-lg bg-black/40 px-3 py-2 backdrop-blur-md">
       <img

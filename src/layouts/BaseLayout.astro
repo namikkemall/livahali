@@ -7,6 +7,7 @@ import "../styles/global.css";
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
 import Analytics from '@vercel/analytics/astro';
+import { allCollections } from "../data/collections";
 
 interface Props {
   title?: string;
@@ -15,7 +16,7 @@ interface Props {
 
 const {
   title = "Liva Halı — Karmen ve Saten Tekstil Halı Koleksiyonları",
-  description = "Liva Halı — 61 premium halı koleksiyonu. Karmen ve Saten Tekstil markalarıyla salon, yatak odası ve ofis halıları. Ölçü ve model bilgisi için hemen arayın. ☎ 0535 945 30 11",
+  description = `Liva Halı — ${allCollections.length} premium halı koleksiyonu. Karmen ve Saten Tekstil markalarıyla salon, yatak odası ve ofis halıları. Peşin fiyatına 9 taksit ve tüm Türkiye'ye ücretsiz kargo. ☎ 0535 945 30 11`,
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);

@@ -1,42 +1,31 @@
 ---
 /**
  * Homepage — src/pages/index.astro
- * Hero section + hybrid brand filter + category grid showcasing all collections.
+ * Corporate storefront featuring clickable hero banners, quick collection strip,
+ * vibrant installment/shipping trust strip, İpek Serisi showcase, dynamic Google Maps reviews,
+ * and full collections carousel.
  */
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryCard from "../components/CategoryCard.astro";
+import PromoStrip from "../components/PromoStrip.astro";
+import GoogleReviews from "../components/GoogleReviews.astro";
 import { allCollections } from "../data/collections";
 import fs from "node:fs";
 import path from "node:path";
 
 const karmenCount = allCollections.filter((c) => c.brand === "karmen").length;
 const satenCount = allCollections.filter((c) => c.brand === "saten").length;
+const silkCollections = allCollections.filter((c) => c.isSilk);
 
-const googleReviews = [
-  {
-    name: "Cüneyt Çetin",
-    initial: "C",
-    color: "bg-blue-100 text-blue-700",
-    text: "Hesaplı, bütçenize göre halı bulabileceğiniz bir mağaza. 30 yıllık tecrübesiyle Fikret Bey alacağımız halılar ile ilgili yardımcı olarak bütçemize ve zevkimize göre seçim yapmamızı sağladı. İyi ki keşfedip alışverişimizi buradan yapmışız. Ayrıca halılar söz verildiği gibi zamanında evimize kadar teslim edildi. Halı almak isteyenlere mutlaka öneririm.",
-    time: "2 hafta önce"
-  },
-  {
-    name: "Nagihan Turalıoğlu",
-    initial: "N",
-    color: "bg-green-100 text-green-700",
-    text: "Şu dönemde güvensizlik söz konusu ticari anlamda ve ürün istediğin anda vakitten önce gelmesi ayrıca ön plana çıkardı tercih için. İlgi alaka güleryüz fikir zevki ve ürünlerin kalitesine bakınca uygun makul fiyatlarıyla tercih noktam oldu ✅",
-    time: "1 ay önce"
-  },
-  {
-    name: "Bahadır İnanlı",
-    initial: "B",
-    color: "bg-purple-100 text-purple-700",
-    text: "Liva Halı mağazasından alışverişimden çok memnun kaldım. Ürünler kaliteli, çeşit bol ve fiyatlar makul.  Güler yüzlü ve hoş sohbetler, her konuda yardımcı oldular. Halım tam istediğim gibi, hem şıklığıyla hem de kalitesiyle uzun süre kullanabileceğim bir ürün. Gönül rahatlığıyla tavsiye ederim.",
-    time: "3 ay önce"
-  }
+const featuredOrder = [
+  "matris", "viskona", "diamente", "etro", "imperial-luxe", "vogue", "cosmos",
+  "tuffy", "focus", "luxia", "midas", "velva"
 ];
+const quickStripCollections = featuredOrder
+  .map((id) => allCollections.find((c) => c.id === id))
+  .filter((c): c is NonNullable<typeof c> => Boolean(c));
 
-let galleryPhotos = [];
+let galleryPhotos: string[] = [];
 try {
   const reviewsDir = path.join(process.cwd(), "public", "reviews");
   if (fs.existsSync(reviewsDir)) {
@@ -49,144 +38,237 @@ try {
   console.error("Reviews directory could not be read:", e);
 }
 
-// Dynamically load all hero backgrounds from the hero directory
-let heroBackgrounds: string[] = [];
-try {
-  const heroDir = path.join(process.cwd(), "public", "images", "hero");
-  if (fs.existsSync(heroDir)) {
-    const files = fs.readdirSync(heroDir);
-    heroBackgrounds = files
-      .filter((file) => file.match(/\.(jpg|jpeg|png|webp|gif)$/i))
-      .map((file) => `/images/hero/${file}`);
+const heroBanners = [
+  {
+    src: "/images/hero/01-ipek-serisi.webp",
+    mobileSrc: "/images/hero/mobile/01-ipek-serisi.webp",
+    href: "/catalog/diamente/",
+    alt: "İpek Serisi — Diamente Koleksiyonu"
+  },
+  {
+    src: "/images/hero/02-ipek-koleksiyonlari.webp",
+    mobileSrc: "/images/hero/mobile/02-ipek-koleksiyonlari.webp",
+    href: "/catalog/?filter=ipek",
+    alt: "Liva Halı İpek Serisi Koleksiyonları"
+  },
+  {
+    src: "/images/hero/03-focus-koleksiyonu.webp",
+    mobileSrc: "/images/hero/mobile/03-focus-koleksiyonu.webp",
+    href: "/catalog/focus/",
+    alt: "Karmen Halı Focus Koleksiyonu"
+  },
+  {
+    src: "/images/hero/04-luxia-koleksiyonu.webp",
+    mobileSrc: "/images/hero/mobile/04-luxia-koleksiyonu.webp",
+    href: "/catalog/luxia/",
+    alt: "Karmen Halı Luxia Koleksiyonu"
+  },
+  {
+    src: "/images/hero/05-tuffy-koleksiyonu.webp",
+    mobileSrc: "/images/hero/mobile/05-tuffy-koleksiyonu.webp",
+    href: "/catalog/tuffy/",
+    alt: "Karmen Halı Yeni Tuffy Serisi"
+  },
+  {
+    src: "/images/hero/06-saten-koleksiyonlari.webp",
+    mobileSrc: "/images/hero/mobile/06-saten-koleksiyonlari.webp",
+    href: "/catalog/?filter=saten",
+    alt: "Saten Tekstil Yeni Koleksiyonlar"
+  },
+  {
+    src: "/images/hero/07-zeen-koleksiyonu.webp",
+    mobileSrc: "/images/hero/mobile/07-zeen-koleksiyonu.webp",
+    href: "/catalog/zeen/",
+    alt: "Karmen Halı Zeen Sisal Koleksiyonu"
+  },
+  {
+    src: "/images/hero/08-look-black-koleksiyonu.webp",
+    mobileSrc: "/images/hero/mobile/08-look-black-koleksiyonu.webp",
+    href: "/catalog/look-black/",
+    alt: "Karmen Halı Look Black Koleksiyonu"
   }
-} catch (e) {
-  console.error("Hero directory could not be read:", e);
-}
-
-// Fallback in case directory is empty
-if (heroBackgrounds.length === 0) {
-  heroBackgrounds = ["/images/placeholder.jpg"]; // Ya da mevcut bir resmi fallback yapabilirsin
-}
+];
 ---
 
 <BaseLayout
-  title="Liva Halı — Premium Halı Koleksiyonları"
-  description="Anadolu mirası ile modern tasarımın buluştuğu premium halı koleksiyonlarını keşfedin. Karmen ve Saten Tekstil koleksiyonları."
+  title="Liva Halı — Premium Halı Koleksiyonları | Karmen & Saten Tekstil"
+  description={`Liva Halı — ${allCollections.length} premium halı koleksiyonu. İpek Serisi, Karmen Halı ve Saten Tekstil koleksiyonları peşin fiyatına 9 taksit ve tüm Türkiye'ye ücretsiz kargo avantajıyla.`}
 >
   <!-- ════════════════════════════════════════════════════════
-       HERO SECTION (BANNER SLIDESHOW)
+       HERO SECTION (CLICKABLE SLIDING CAROUSEL)
        ════════════════════════════════════════════════════════ -->
-  <!-- ════════════════════════════════════════════════════════
-       HERO SECTION (SLIDING CAROUSEL)
-       ════════════════════════════════════════════════════════ -->
-  <div class="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-    <div class="relative w-full overflow-hidden group bg-surface-dim rounded-xl sm:rounded-3xl shadow-lg border border-outline">
+  <div class="mx-auto w-full min-w-0 max-w-7xl px-4 pt-5 sm:px-6 lg:px-8">
+    <div class="relative w-full overflow-hidden group bg-[#161412] rounded-xl sm:rounded-3xl shadow-xl border border-outline">
       <!-- Slider Track -->
       <div id="hero-slider-track" class="flex w-full items-stretch" style="transform: translateX(-100%);">
-      <!-- Last Clone (for seamless looping) -->
-      <div class="w-full flex-shrink-0 flex">
-        <img
-          src={heroBackgrounds[heroBackgrounds.length - 1]}
-          alt="Liva Halı Banner"
-          class="w-full h-auto object-cover"
-        />
-      </div>
-      
-      <!-- Original Slides -->
-      {
-        heroBackgrounds.map((bg) => (
-          <div class="w-full flex-shrink-0 flex hero-slide">
+        <!-- Last Clone (for seamless looping) -->
+        <a
+          href={heroBanners[heroBanners.length - 1].href}
+          class="w-full flex-shrink-0 block relative"
+          aria-label={heroBanners[heroBanners.length - 1].alt}
+          tabindex="-1"
+        >
+          <picture class="block w-full">
+            <source media="(max-width: 639px)" srcset={heroBanners[heroBanners.length - 1].mobileSrc} />
             <img
-              src={bg}
-              alt="Liva Halı Banner"
-              class="w-full h-auto object-cover"
-              loading="eager"
+              src={heroBanners[heroBanners.length - 1].src}
+              alt={heroBanners[heroBanners.length - 1].alt}
+              class="w-full h-auto aspect-[18/11] sm:aspect-[3/1] object-cover block"
             />
-          </div>
-        ))
-      }
-      
-      <!-- First Clone (for seamless looping) -->
-      <div class="w-full flex-shrink-0 flex">
-        <img
-          src={heroBackgrounds[0]}
-          alt="Liva Halı Banner"
-          class="w-full h-auto object-cover"
-        />
+          </picture>
+        </a>
+
+        <!-- Original Clickable Slides -->
+        {
+          heroBanners.map((banner, idx) => (
+            <a
+              href={banner.href}
+              class="w-full flex-shrink-0 block relative hero-slide cursor-pointer"
+              aria-label={banner.alt}
+            >
+              <picture class="block w-full">
+                <source media="(max-width: 639px)" srcset={banner.mobileSrc} />
+                <img
+                  src={banner.src}
+                  alt={banner.alt}
+                  class="w-full h-auto aspect-[18/11] sm:aspect-[3/1] object-cover block transition-transform duration-500 group-hover:scale-[1.005]"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                />
+              </picture>
+            </a>
+          ))
+        }
+
+        <!-- First Clone (for seamless looping) -->
+        <a
+          href={heroBanners[0].href}
+          class="w-full flex-shrink-0 block relative"
+          aria-label={heroBanners[0].alt}
+          tabindex="-1"
+        >
+          <picture class="block w-full">
+            <source media="(max-width: 639px)" srcset={heroBanners[0].mobileSrc} />
+            <img
+              src={heroBanners[0].src}
+              alt={heroBanners[0].alt}
+              class="w-full h-auto aspect-[18/11] sm:aspect-[3/1] object-cover block"
+            />
+          </picture>
+        </a>
       </div>
+
+      <!-- Navigation Dots (Pill) -->
+      <div class="absolute bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 bg-black/50 backdrop-blur-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2 flex items-center gap-1.5 sm:gap-2.5 z-20 border border-white/10">
+        {
+          heroBanners.map((banner, idx) => (
+            <button
+              type="button"
+              class={`hero-dot w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
+                idx === 0 ? "bg-[#E4CD8C] scale-125" : "bg-white/40 hover:bg-white/75"
+              }`}
+              aria-label={`${banner.alt} (${idx + 1}. slayt)`}
+              data-index={idx}
+            />
+          ))
+        }
+      </div>
+
+      <!-- Prev/Next arrows (bottom corners on mobile so they never cover text, centered sides on desktop) -->
+      <button
+        type="button"
+        id="hero-prev"
+        class="absolute left-2 sm:left-5 bottom-2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-20 flex h-7 w-7 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md border border-white/15 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 hover:bg-black/70 cursor-pointer"
+        aria-label="Önceki Slayt"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        id="hero-next"
+        class="absolute right-2 sm:right-5 bottom-2 sm:bottom-auto sm:top-1/2 sm:-translate-y-1/2 z-20 flex h-7 w-7 sm:h-11 sm:w-11 items-center justify-center rounded-full bg-black/45 text-white backdrop-blur-md border border-white/15 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 hover:bg-black/70 cursor-pointer"
+        aria-label="Sonraki Slayt"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Navigation Dots (Pill) -->
-    <div class="absolute bottom-2 sm:bottom-4 left-1/2 -translate-x-1/2 bg-black/30 backdrop-blur-md rounded-full px-3 py-1.5 sm:px-4 sm:py-2.5 flex items-center gap-1.5 sm:gap-2.5 z-20">
-      {
-        heroBackgrounds.map((_, idx) => (
-          <button
-            type="button"
-            class={`hero-dot w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 rounded-full transition-all duration-300 cursor-pointer ${
-              idx === 0 ? "bg-white scale-125" : "bg-white/40 hover:bg-white/70"
-            }`}
-            aria-label={`Slayt ${idx + 1}`}
-            data-index={idx}
-          />
-        ))
-      }
-    </div>
-
-    <!-- Prev/Next arrows -->
-    <button
-      type="button"
-      id="hero-prev"
-      class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 hover:bg-black/40 cursor-pointer"
-      aria-label="Önceki Slayt"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-    </button>
-    <button
-      type="button"
-      id="hero-next"
-      class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-20 flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur-md opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 hover:bg-black/40 cursor-pointer"
-      aria-label="Sonraki Slayt"
-    >
-      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 sm:h-6 sm:w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-      </svg>
-    </button>
+    <!-- ── Karmen-style Quick Collection Miniature Strip ── -->
+    <div class="mt-4 sm:mt-5 flex items-center gap-2.5 sm:gap-3 overflow-x-auto pb-3 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+      {quickStripCollections.map((col) => {
+        const thumb = col.coverImage || col.products[0]?.variants[0]?.imagePath || "";
+        return (
+          <a
+            href={`/catalog/${col.id}/`}
+            class="group/thumb flex shrink-0 flex-col items-center gap-1.5 rounded-lg border border-outline bg-surface p-1.5 sm:p-2 transition-all duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-sm w-20 sm:w-26"
+          >
+            <div class="relative aspect-[2/3] w-14 sm:w-16 overflow-hidden rounded border border-outline/60 bg-surface-dim">
+              <img
+                src={thumb}
+                alt={col.title}
+                loading="lazy"
+                class="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
+              />
+              {col.isSilk && (
+                <span class="absolute bottom-1 right-1 rounded-xs bg-[#161412]/90 px-1 py-0.5 text-[8px] font-bold tracking-wider text-[#E4CD8C] uppercase">
+                  İpek
+                </span>
+              )}
+            </div>
+            <span class="w-full truncate text-center text-[10.5px] sm:text-[11px] font-semibold text-on-surface group-hover/thumb:text-accent">
+              {col.title.replace(" Serisi", "")}
+            </span>
+          </a>
+        );
+      })}
     </div>
   </div>
 
-  <!-- ── Welcome & CTA section directly below the banner ── -->
-  <section class="border-b border-outline bg-surface py-12 sm:py-16">
+  <!-- ── Vibrant Promo & Corporate Trust Strip ── -->
+  <PromoStrip />
+
+  <!-- ── Corporate Welcome & CTA section ── -->
+  <section class="border-b border-outline bg-surface-dim py-10 sm:py-14">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
         <div class="max-w-2xl">
-          <p class="mb-2 text-xs font-semibold tracking-[0.2em] text-accent uppercase">
-            {allCollections.length} Premium Koleksiyon
-          </p>
-          <h1 class="text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">
-            Yaşam Alanlarınızı <span class="text-accent">Dönüştürün</span>
+          <div class="mb-2.5 flex flex-wrap items-center gap-2.5">
+            <span class="border-l-2 border-accent pl-2.5 text-xs font-extrabold tracking-widest text-accent uppercase">
+              {allCollections.length} Koleksiyon
+            </span>
+            <span class="text-xs font-medium text-on-surface-muted">
+              {karmenCount} Karmen Halı · {satenCount} Saten Tekstil
+            </span>
+          </div>
+          <h1 class="text-2xl font-extrabold tracking-tight text-on-surface sm:text-4xl">
+            Yaşam Alanlarınıza <span class="text-accent">Kurumsal Zarafet</span>
           </h1>
-          <p class="mt-4 text-base text-on-surface-muted leading-relaxed">
-            Yüksek yoğunluklu dokuma teknikleri ve özenle seçilmiş liflerle
-            üretilen koleksiyonlarımız, geleneksel motifleri çağdaş tasarımla
-            buluşturur.
+          <p class="mt-3 text-sm sm:text-base text-on-surface-muted leading-relaxed">
+            30 yılı aşkın mağaza tecrübemizle Karmen Halı ve Saten Tekstil'in en seçkin koleksiyonlarını peşin fiyatına 9 taksit ve tüm Türkiye'ye ücretsiz kargo avantajıyla sunuyoruz.
           </p>
         </div>
-        <div class="flex flex-col sm:flex-row gap-3 w-full sm:w-auto shrink-0">
+        <div class="flex flex-col sm:flex-row flex-wrap gap-3 w-full lg:w-auto shrink-0">
           <a
-            href="/catalog/"
-            class="inline-flex items-center justify-center rounded-(--radius-btn) bg-accent px-6 py-3 text-sm font-semibold text-surface-dim transition-colors hover:bg-accent-hover w-full sm:w-auto"
+            href="/catalog/?filter=ipek"
+            class="inline-flex items-center justify-center gap-1.5 rounded-(--radius-btn) bg-[#161412] border border-[#9F8246]/40 px-5 py-3 text-sm font-semibold text-[#E4CD8C] transition-colors hover:bg-black"
           >
-            Koleksiyonları Keşfet
+            İpek Serisi ({silkCollections.length})
           </a>
           <a
-            href="https://wa.me/905359453011?text=Merhaba%2C%20halı%20koleksiyonlarınız%20hakkında%20bilgi%20almak%20istiyorum."
+            href="/catalog/"
+            class="inline-flex items-center justify-center rounded-(--radius-btn) bg-accent px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-accent-hover"
+          >
+            Tüm Koleksiyonlar
+          </a>
+          <a
+            href="https://wa.me/905359453011?text=Merhaba%2C%20hal%C4%B1%20koleksiyonlar%C4%B1n%C4%B1z%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-(--radius-btn) border border-outline px-6 py-3 text-sm font-semibold text-on-surface transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white w-full sm:w-auto"
+            class="inline-flex items-center justify-center gap-2 rounded-(--radius-btn) border border-outline bg-white px-5 py-3 text-sm font-semibold text-on-surface transition-colors hover:border-whatsapp hover:bg-whatsapp hover:text-white"
           >
-            <!-- WhatsApp icon -->
             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
               <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
             </svg>
@@ -196,89 +278,89 @@ if (heroBackgrounds.length === 0) {
       </div>
     </div>
   </section>
-  <!-- ── Google Maps Reviews Section ── -->
-  <section id="memnuniyet" class="bg-surface py-12 sm:py-16">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
-        <!-- Left: Reviews -->
-        <div>
-          <div class="mb-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between lg:flex-col lg:items-start xl:flex-row">
-            <div class="flex items-center gap-4">
-              <!-- Google 'G' Logo -->
-              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white shadow-sm ring-1 ring-outline">
-                <img src="/images/logos/google-maps.svg" alt="Google Maps" class="h-6 w-6 object-contain" />
-              </div>
-              <div>
-                <h2 class="text-xl font-bold text-on-surface sm:text-2xl">Müşteri Yorumları</h2>
-                <div class="mt-1 flex items-center gap-2">
-                  <span class="text-lg font-bold text-on-surface">5.0</span>
-                  <div class="flex text-amber-400">
-                    {Array.from({ length: 5 }).map(() => (
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                  <span class="text-sm text-on-surface-muted">(94 yorum)</span>
-                </div>
-              </div>
-            </div>
-          </div>
 
-          <div class="flex flex-col gap-4">
-            {googleReviews.map(review => (
-              <div class="rounded-2xl border border-outline bg-white p-5 shadow-sm">
-                <div class="mb-3 flex items-center justify-between">
-                  <div class="flex items-center gap-3">
-                    <div class={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold ${review.color}`}>
-                      {review.initial}
-                    </div>
-                    <div>
-                      <h3 class="font-bold text-sm text-on-surface">{review.name}</h3>
-                      <div class="text-xs text-on-surface-muted">{review.time}</div>
-                    </div>
-                  </div>
-                  <div class="flex text-amber-400">
-                    {Array.from({ length: 5 }).map(() => (
-                      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
-                <p class="text-sm leading-relaxed text-on-surface-muted">
-                  "{review.text}"
+  <!-- ── Dedicated İpek Serisi Showcase ── -->
+  <section class="border-b border-outline bg-[#161412] py-12 sm:py-16 text-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <span class="inline-block border-l-2 border-[#E4CD8C] pl-2.5 text-xs font-bold tracking-widest text-[#E4CD8C] uppercase mb-2.5">
+            Özel Seçki
+          </span>
+          <h2 class="text-2xl font-extrabold text-white sm:text-3xl">
+            İpek Serisi Koleksiyonları
+          </h2>
+          <p class="mt-2 text-sm text-stone-300 max-w-2xl">
+            Matris, Viskona, Diamente, Etro, Imperial Luxe, Vogue ve Cosmos serileriyle ipeksi parlaklık ve doğal dokunuş.
+          </p>
+        </div>
+        <a
+          href="/catalog/?filter=ipek"
+          class="inline-flex items-center gap-1.5 rounded border border-[#E4CD8C]/50 bg-[#E4CD8C]/10 px-4 py-2 text-sm font-semibold text-[#E4CD8C] transition-colors hover:bg-[#E4CD8C] hover:text-[#161412] self-start sm:self-auto"
+        >
+          Tüm İpek Serisini Gör ({silkCollections.length})
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3.5 sm:grid-cols-4 lg:grid-cols-7 sm:gap-4">
+        {silkCollections.map((col) => {
+          const coverImg = col.coverImage || (col.products[0]?.variants[0]?.imagePath ?? "");
+          return (
+            <a
+              href={`/catalog/${col.id}/`}
+              class="group flex flex-col overflow-hidden rounded-xl border border-white/10 bg-[#1F1C18] transition-all duration-300 hover:-translate-y-1 hover:border-[#E4CD8C]/60 hover:shadow-xl"
+            >
+              <div class="relative aspect-[2/3] overflow-hidden bg-black/30">
+                <img
+                  src={coverImg}
+                  alt={col.title}
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <span class="absolute top-2 right-2 rounded bg-black/70 px-2 py-0.5 text-[10px] font-semibold text-stone-200 backdrop-blur-sm">
+                  {col.products.length} model
+                </span>
+              </div>
+              <div class="p-3 text-center">
+                <h3 class="text-xs sm:text-sm font-bold text-white group-hover:text-[#E4CD8C] transition-colors truncate">
+                  {col.title.replace(" Serisi", "")}
+                </h3>
+                <p class="mt-0.5 text-[10px] text-[#E4CD8C]/80 font-medium uppercase tracking-wider">
+                  İpek Serisi
                 </p>
               </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Right: Photo Gallery (Masonry Style) -->
-        {galleryPhotos.length >= 4 && (
-          <div class="mt-8 grid grid-cols-2 gap-4 lg:mt-0">
-            <div class="flex flex-col gap-4 pt-8">
-              <img src={galleryPhotos[0]} alt="Liva Halı Mağaza" class="h-48 w-full rounded-2xl object-cover shadow-sm sm:h-64" loading="lazy" />
-              <img src={galleryPhotos[1]} alt="Liva Halı Mağaza" class="h-64 w-full rounded-2xl object-cover shadow-sm sm:h-80" loading="lazy" />
-            </div>
-            <div class="flex flex-col gap-4">
-              <img src={galleryPhotos[2]} alt="Liva Halı Mağaza" class="h-64 w-full rounded-2xl object-cover shadow-sm sm:h-80" loading="lazy" />
-              <img src={galleryPhotos[3]} alt="Liva Halı Mağaza" class="h-48 w-full rounded-2xl object-cover shadow-sm sm:h-64" loading="lazy" />
-            </div>
-          </div>
-        )}
+            </a>
+          );
+        })}
+        <a
+          href="/catalog/?filter=ipek"
+          class="lg:hidden group flex flex-col items-center justify-center gap-2 rounded-xl border border-[#E4CD8C]/35 bg-[#1F1C18]/70 p-4 text-center transition-colors hover:border-[#E4CD8C] hover:bg-[#1F1C18]"
+        >
+          <span class="flex h-10 w-10 items-center justify-center rounded-full border border-[#E4CD8C]/50 text-[#E4CD8C] transition-transform group-hover:translate-x-0.5">
+            →
+          </span>
+          <span class="text-xs font-bold text-[#E4CD8C] uppercase tracking-wider">
+            Tüm İpek Serisi ({silkCollections.length})
+          </span>
+        </a>
       </div>
     </div>
   </section>
 
+  <!-- ── Dynamic Google Maps Reviews Section ── -->
+  <GoogleReviews galleryPhotos={galleryPhotos} />
+
   <!-- ── Koleksiyonlar Carousel Section ── -->
-  <section class="border-b border-outline bg-surface-dim py-12 sm:py-16">
+  <section class="border-t border-b border-outline bg-surface-dim py-12 sm:py-16">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <!-- Section Header -->
       <div class="mb-6 flex flex-col gap-4 sm:mb-8 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <h2 class="text-2xl font-bold text-on-surface sm:text-3xl">Koleksiyonlarımız</h2>
-          <p class="mt-2 text-sm text-on-surface-muted">Toplam {allCollections.length} farklı koleksiyon modelini keşfedin.</p>
+          <p class="mt-2 text-sm text-on-surface-muted">Toplam {allCollections.length} farklı koleksiyon serisini keşfedin.</p>
         </div>
         <a href="/catalog/" class="inline-flex items-center gap-1 text-sm font-semibold text-accent hover:text-accent-hover transition-colors self-start sm:self-auto">
           Tümünü Gör ({allCollections.length})
@@ -326,6 +408,7 @@ if (heroBackgrounds.length === 0) {
                 coverImage={coverImg}
                 productCount={collection.products.length}
                 brand={collection.brand}
+                isSilk={collection.isSilk}
               />
             </div>
             );
@@ -335,19 +418,17 @@ if (heroBackgrounds.length === 0) {
     </div>
   </section>
 
-
   <!-- ── Client-side carousel & slideshow script ── -->
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-
       // ---- Hero Slider (Seamless Loop) ----
       const track = document.getElementById("hero-slider-track");
       const prevBtn = document.getElementById("hero-prev");
       const nextBtn = document.getElementById("hero-next");
       const dots = document.querySelectorAll<HTMLElement>(".hero-dot");
-      
+
       if (track && prevBtn && nextBtn && dots.length > 0) {
-        let currentIndex = 1; // 1 is the first real slide (0 is clone)
+        let currentIndex = 1;
         const totalRealSlides = dots.length;
         let isTransitioning = false;
         let autoplayInterval: any = null;
@@ -359,21 +440,17 @@ if (heroBackgrounds.length === 0) {
 
           dots.forEach((dot, i) => {
             if (i === dotIndex) {
-              dot.classList.add("bg-white", "scale-125");
-              dot.classList.remove("bg-white/40", "hover:bg-white/70");
+              dot.classList.add("bg-[#E4CD8C]", "scale-125");
+              dot.classList.remove("bg-white/40", "hover:bg-white/75");
             } else {
-              dot.classList.remove("bg-white", "scale-125");
-              dot.classList.add("bg-white/40", "hover:bg-white/70");
+              dot.classList.remove("bg-[#E4CD8C]", "scale-125");
+              dot.classList.add("bg-white/40", "hover:bg-white/75");
             }
           });
         };
 
         const moveToSlide = (index: number, animate = true) => {
-          if (animate) {
-            track.style.transition = "transform 0.5s ease-in-out";
-          } else {
-            track.style.transition = "none";
-          }
+          track.style.transition = animate ? "transform 0.5s ease-in-out" : "none";
           track.style.transform = `translateX(-${index * 100}%)`;
           currentIndex = index;
           updateDots(currentIndex);
@@ -381,14 +458,8 @@ if (heroBackgrounds.length === 0) {
 
         const handleTransitionEnd = () => {
           isTransitioning = false;
-          // If we reached the first clone (which is at index totalRealSlides + 1)
-          if (currentIndex === totalRealSlides + 1) {
-            moveToSlide(1, false); // Jump silently to real first slide
-          }
-          // If we reached the last clone (which is at index 0)
-          if (currentIndex === 0) {
-            moveToSlide(totalRealSlides, false); // Jump silently to real last slide
-          }
+          if (currentIndex === totalRealSlides + 1) moveToSlide(1, false);
+          if (currentIndex === 0) moveToSlide(totalRealSlides, false);
         };
 
         track.addEventListener("transitionend", handleTransitionEnd);
@@ -405,18 +476,24 @@ if (heroBackgrounds.length === 0) {
           moveToSlide(currentIndex - 1);
         };
 
-        prevBtn.addEventListener("click", () => {
+        prevBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           slidePrev();
-          resetAutoplay();
+          startAutoplay();
         });
 
-        nextBtn.addEventListener("click", () => {
+        nextBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
           slideNext();
-          resetAutoplay();
+          startAutoplay();
         });
 
-        dots.forEach(dot => {
-          dot.addEventListener("click", () => {
+        dots.forEach((dot) => {
+          dot.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
             if (isTransitioning) return;
             const idxAttr = dot.getAttribute("data-index");
             if (idxAttr !== null) {
@@ -424,7 +501,7 @@ if (heroBackgrounds.length === 0) {
               if (targetIndex !== currentIndex) {
                 isTransitioning = true;
                 moveToSlide(targetIndex);
-                resetAutoplay();
+                startAutoplay();
               }
             }
           });
@@ -435,15 +512,8 @@ if (heroBackgrounds.length === 0) {
           autoplayInterval = setInterval(slideNext, 5000);
         };
 
-        const stopAutoplay = () => {
-          clearInterval(autoplayInterval);
-        };
+        const stopAutoplay = () => clearInterval(autoplayInterval);
 
-        const resetAutoplay = () => {
-          startAutoplay();
-        };
-
-        // Pause on hover
         const heroSection = track.parentElement;
         if (heroSection) {
           heroSection.addEventListener("mouseenter", stopAutoplay);
@@ -463,12 +533,9 @@ if (heroBackgrounds.length === 0) {
           collAutoplayTimer = setInterval(() => {
             const firstChild = collectionCarousel.children[0] as HTMLElement;
             const secondChild = collectionCarousel.children[1] as HTMLElement;
-            // Scroll by exactly one card width + gap
             const scrollStep = secondChild.offsetLeft - firstChild.offsetLeft;
-            
-            // Check if reached the end
             const isAtEnd = collectionCarousel.scrollLeft + collectionCarousel.clientWidth >= collectionCarousel.scrollWidth - 10;
-            
+
             if (isAtEnd) {
               collectionCarousel.scrollTo({ left: 0, behavior: "smooth" });
             } else {
@@ -477,11 +544,8 @@ if (heroBackgrounds.length === 0) {
           }, 3500);
         };
 
-        const stopCollAutoplay = () => {
-          clearInterval(collAutoplayTimer);
-        };
+        const stopCollAutoplay = () => clearInterval(collAutoplayTimer);
 
-        // Pause on hover or touch
         collectionCarousel.addEventListener("mouseenter", stopCollAutoplay);
         collectionCarousel.addEventListener("mouseleave", startCollAutoplay);
         collectionCarousel.addEventListener("touchstart", stopCollAutoplay, { passive: true });

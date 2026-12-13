@@ -9,6 +9,8 @@
 
 // ── Karmen Collections ──
 import { bestCollection } from "./best";
+import { bestcolourCollection } from "./best-colour";
+import { cosmosCollection } from "./cosmos";
 import { diamenteCollection } from "./diamente";
 import { eleganceCollection } from "./elegance";
 import { elitCollection } from "./elit";
@@ -18,6 +20,7 @@ import { fontanaCollection } from "./fontana";
 import { iconCollection } from "./icon";
 import { iconkidsCollection } from "./icon-kids";
 import { idolCollection } from "./idol";
+import { imperialluxeCollection } from "./imperial-luxe";
 import { indigoCollection } from "./indigo";
 import { jadeCollection } from "./jade";
 import { kaftanCollection } from "./kaftan";
@@ -32,6 +35,7 @@ import { meritCollection } from "./merit";
 import { mihenkCollection } from "./mihenk";
 import { tokyoCollection } from "./tokyo";
 import { trendCollection } from "./trend";
+import { tuffyCollection } from "./tuffy";
 import { viskonaCollection } from "./viskona";
 import { vogueCollection } from "./vogue";
 import { zeenCollection } from "./zeen";
@@ -43,6 +47,7 @@ import { effectCollection } from "./effect";
 import { feelCollection } from "./feel";
 import { fesaneCollection } from "./fesane";
 import { loyaCollection } from "./loya";
+import { midasCollection } from "./midas";
 import { moonCollection } from "./moon";
 import { ottowaCollection } from "./ottowa";
 import { portoCollection } from "./porto";
@@ -50,7 +55,10 @@ import { satensisalCollection } from "./saten-sisal";
 import { scalaCollection } from "./scala";
 import { solosCollection } from "./solos";
 import { stenaCollection } from "./stena";
+import { stenaamorfCollection } from "./stena-amorf";
+import { stenakidsCollection } from "./stena-kids";
 import { tioraCollection } from "./tiora";
+import { velvaCollection } from "./velva";
 import { vistaCollection } from "./vista";
 
 import type { Category } from "../catalog";
@@ -59,6 +67,8 @@ import type { Category } from "../catalog";
 export const allCollections: Category[] = [
   // Karmen
   bestCollection,
+  bestcolourCollection,
+  cosmosCollection,
   diamenteCollection,
   eleganceCollection,
   elitCollection,
@@ -68,6 +78,7 @@ export const allCollections: Category[] = [
   iconCollection,
   iconkidsCollection,
   idolCollection,
+  imperialluxeCollection,
   indigoCollection,
   jadeCollection,
   kaftanCollection,
@@ -82,6 +93,7 @@ export const allCollections: Category[] = [
   mihenkCollection,
   tokyoCollection,
   trendCollection,
+  tuffyCollection,
   viskonaCollection,
   vogueCollection,
   zeenCollection,
@@ -92,6 +104,7 @@ export const allCollections: Category[] = [
   feelCollection,
   fesaneCollection,
   loyaCollection,
+  midasCollection,
   moonCollection,
   ottowaCollection,
   portoCollection,
@@ -99,6 +112,9 @@ export const allCollections: Category[] = [
   scalaCollection,
   solosCollection,
   stenaCollection,
+  stenaamorfCollection,
+  stenakidsCollection,
   tioraCollection,
+  velvaCollection,
   vistaCollection,
 ].sort((a, b) => a.title.localeCompare(b.title));

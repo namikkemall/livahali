@@ -288,6 +288,53 @@ export const fontanaCollection: Category = {
         "imagePath": "/images/products/fontana/fontana-ft005p/fontana-ft005p_6.webp"
       }
     ]
+  },
+  {
+    "id": "fontana-ft004b",
+    "name": "FONTANA FT004B",
+    "description": "FONTANA FT004B premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "fontana-ft004b-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/fontana/fontana-ft004b/fontana-ft004b_1.webp"
+      },
+      {
+        "id": "fontana-ft004b-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/fontana/fontana-ft004b/fontana-ft004b_2.webp"
+      },
+      {
+        "id": "fontana-ft004b-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/fontana/fontana-ft004b/fontana-ft004b_3.webp"
+      },
+      {
+        "id": "fontana-ft004b-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/fontana/fontana-ft004b/fontana-ft004b_4.webp"
+      },
+      {
+        "id": "fontana-ft004b-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/fontana/fontana-ft004b/fontana-ft004b_5.webp"
+      },
+      {
+        "id": "fontana-ft004b-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/fontana/fontana-ft004b/fontana-ft004b_6.webp"
+      }
+    ]
   }
 ]
 };

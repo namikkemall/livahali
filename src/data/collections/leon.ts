@@ -694,6 +694,112 @@ export const leonCollection: Category = {
         "imagePath": "/images/products/leon/leon-ln012b/leon-ln012b_6.webp"
       }
     ]
+  },
+  {
+    "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi",
+    "name": "LEON LN003K BEJ HALI MODERN DESEN PAMUK TABAN AKRILIK TOZUAZ SALON YATAK ODASI KORIDOR HALISI",
+    "description": "LEON LN003K BEJ HALI MODERN DESEN PAMUK TABAN AKRILIK TOZUAZ SALON YATAK ODASI KORIDOR HALISI premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_1.webp"
+      },
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_2.webp"
+      },
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_3.webp"
+      },
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_4.webp"
+      },
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_5.webp"
+      },
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_6.webp"
+      },
+      {
+        "id": "leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi-v7",
+        "colorName": "Görsel 7",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi/leon-ln003k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-koridor-halisi_7.webp"
+      }
+    ]
+  },
+  {
+    "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi",
+    "name": "LEON LN001K BEJ HALI MODERN DESEN PAMUK TABAN AKRILIK TOZUAZ SALON YATAK ODASI MUTFAK KORIDOR HALISI",
+    "description": "LEON LN001K BEJ HALI MODERN DESEN PAMUK TABAN AKRILIK TOZUAZ SALON YATAK ODASI MUTFAK KORIDOR HALISI premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_1.webp"
+      },
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_2.webp"
+      },
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_3.webp"
+      },
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_4.webp"
+      },
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_5.webp"
+      },
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_6.webp"
+      },
+      {
+        "id": "leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi-v7",
+        "colorName": "Görsel 7",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/leon/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi/leon-ln001k-bej-hali-modern-desen-pamuk-taban-akrilik-tozuaz-salon-yatak-odasi-mutfak-koridor-halisi_7.webp"
+      }
+    ]
   }
 ]
 };

@@ -1,4 +1,4 @@
-# Astro Starter Kit: Minimal
+# Liva Halı
 
 ```sh
 npm create astro@latest -- --template minimal

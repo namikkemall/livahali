@@ -1,0 +1,110 @@
+---
+/**
+ * PromoStrip.astro — Corporate campaign & trust bar
+ * Clean, high-contrast architectural blocks highlighting 0% 9-installment plans,
+ * nationwide free shipping, authorized dealership, and OEKO-TEX assurance.
+ */
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+---
+
+{compact ? (
+  <div class="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+    <div class="flex items-center gap-3 rounded-lg border border-outline bg-surface px-3.5 py-2.5 shadow-xs">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#065F46] text-xs font-extrabold text-white">
+        9
+      </div>
+      <div>
+        <p class="text-xs font-extrabold tracking-wide text-on-surface uppercase">Peşin Fiyatına 9 Taksit</p>
+        <p class="text-[11px] text-on-surface-muted">Tüm kredi kartlarına vade farksız</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 rounded-lg border border-outline bg-surface px-3.5 py-2.5 shadow-xs">
+      <div class="flex h-8 w-8 shrink-0 items-center justify-center rounded bg-[#161412] text-[#E4CD8C]">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+        </svg>
+      </div>
+      <div>
+        <p class="text-xs font-extrabold tracking-wide text-on-surface uppercase">Tüm Ülkeye Ücretsiz Kargo</p>
+        <p class="text-[11px] text-on-surface-muted">81 ile sigortalı ve hızlı teslimat</p>
+      </div>
+    </div>
+  </div>
+) : (
+  <section class="border-y border-outline bg-surface">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 divide-y divide-outline sm:grid-cols-2 sm:divide-y-0 sm:gap-px sm:bg-outline lg:grid-cols-4">
+        <!-- 1. Peşin Fiyatına 9 Taksit -->
+        <div class="flex items-center gap-4 bg-surface py-4 sm:px-5 sm:py-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#065F46] text-lg font-extrabold text-white shadow-xs">
+            9
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-xs font-extrabold tracking-wider text-on-surface uppercase">
+              Peşin Fiyatına <span class="text-[#065F46]">9 Taksit</span>
+            </h3>
+            <p class="mt-0.5 text-xs text-on-surface-muted">
+              Tüm kredi kartlarına vade farksız
+            </p>
+          </div>
+        </div>
+
+        <!-- 2. Tüm Ülkeye Ücretsiz Kargo -->
+        <div class="flex items-center gap-4 bg-surface py-4 sm:px-5 sm:py-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md bg-[#161412] text-[#E4CD8C] shadow-xs">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-xs font-extrabold tracking-wider text-on-surface uppercase">
+              Tüm Ülkeye <span class="text-accent">Ücretsiz Kargo</span>
+            </h3>
+            <p class="mt-0.5 text-xs text-on-surface-muted">
+              81 ile sigortalı kapıya teslim
+            </p>
+          </div>
+        </div>
+
+        <!-- 3. Yetkili Satıcı -->
+        <div class="flex items-center gap-4 bg-surface py-4 sm:px-5 sm:py-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-outline bg-surface-dim text-on-surface">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-xs font-extrabold tracking-wider text-on-surface uppercase">
+              Yetkili Bayi Güvencesi
+            </h3>
+            <p class="mt-0.5 text-xs text-on-surface-muted">
+              %100 orijinal Karmen &amp; Saten serileri
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. 30+ Yıl Tecrübe -->
+        <div class="flex items-center gap-4 bg-surface py-4 sm:px-5 sm:py-5">
+          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-outline bg-surface-dim text-on-surface">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-xs font-extrabold tracking-wider text-on-surface uppercase">
+              30+ Yıllık Mağaza Tecrübesi
+            </h3>
+            <p class="mt-0.5 text-xs text-on-surface-muted">
+              Özel ölçü ve model danışmanlığı
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}

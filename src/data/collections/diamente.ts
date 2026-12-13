@@ -5,6 +5,7 @@ export const diamenteCollection: Category = {
   title: "DIAMENTE Serisi",
   description: "Premium catalog items extracted automatically.",
   brand: 'karmen',
+  isSilk: true,
   coverImage: "",
   products: [
   {

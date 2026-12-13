@@ -8,28 +8,58 @@ import { allCollections } from "../data/collections";
 ---
 
 <header
-  class="sticky top-0 z-50 border-b border-white/5 bg-[#161412]/95 backdrop-blur-xl shadow-sm"
+  class="sticky top-0 z-50 border-b border-white/10 bg-[#161412]/95 backdrop-blur-xl shadow-sm"
 >
-  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+  <!-- ── Top Corporate Announcement Strip ── -->
+  <div class="border-b border-white/10 bg-[#12100E] text-[11px] sm:text-xs">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:px-8">
+      <div class="flex flex-wrap items-center justify-center gap-x-3 sm:gap-x-4 gap-y-0.5 text-stone-200 mx-auto md:mx-0">
+        <span class="font-bold tracking-wide text-emerald-400 uppercase">
+          Peşin Fiyatına 9 Taksit
+        </span>
+        <span class="text-white/20">|</span>
+        <span class="font-bold tracking-wide text-[#E4CD8C] uppercase">
+          Tüm Ülkeye Ücretsiz Kargo
+        </span>
+        <span class="text-white/20 hidden lg:inline">|</span>
+        <span class="hidden lg:inline text-stone-400">
+          Karmen &amp; Saten Yetkili Satış Noktası
+        </span>
+      </div>
+      <div class="hidden md:flex items-center gap-4 shrink-0">
+        <a
+          href="tel:+905359453011"
+          class="inline-flex items-center gap-1.5 text-stone-300 hover:text-[#E4CD8C] transition-colors font-medium"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-[#E4CD8C]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+          </svg>
+          0535 945 30 11
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6 lg:px-8">
     <!-- ── Brand ── -->
     <a
       href="/"
-      class="flex items-center transition-opacity hover:opacity-90"
+      class="flex items-center transition-opacity hover:opacity-90 shrink-0"
       aria-label="Liva Halı Ana Sayfa"
     >
       <img
         src="/images/logo/logo-dark-theme.png"
         alt="Liva Halı Logo"
-        class="h-16 w-auto object-contain"
+        class="h-10 sm:h-11 w-auto object-contain"
       />
     </a>
 
     <!-- ── Desktop links ── -->
-    <ul class="hidden items-center gap-1 md:flex">
+    <ul class="hidden items-center gap-0.5 lg:gap-1 md:flex">
       <li>
         <a
           href="/"
-          class="rounded-(--radius-btn) px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
+          class="rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
         >
           Ana Sayfa
         </a>
@@ -37,15 +67,23 @@ import { allCollections } from "../data/collections";
       <li>
         <a
           href="/catalog/"
-          class="rounded-(--radius-btn) px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
+          class="rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
         >
-          Ürün Kataloğu
+          Katalog
+        </a>
+      </li>
+      <li>
+        <a
+          href="/catalog/?filter=ipek"
+          class="rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-semibold text-[#E4CD8C] transition-colors hover:bg-white/5 hover:text-[#f3e1b3]"
+        >
+          İpek Serisi
         </a>
       </li>
       <li>
         <a
           href="/catalog/?filter=karmen"
-          class="rounded-(--radius-btn) px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
+          class="rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
         >
           Karmen Halı
         </a>
@@ -53,7 +91,7 @@ import { allCollections } from "../data/collections";
       <li>
         <a
           href="/catalog/?filter=saten"
-          class="rounded-(--radius-btn) px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
+          class="rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
         >
           Saten Tekstil
         </a>
@@ -61,15 +99,15 @@ import { allCollections } from "../data/collections";
       <li>
         <a
           href="/#memnuniyet"
-          class="memnuniyet-btn rounded-(--radius-btn) px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
+          class="memnuniyet-btn rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
         >
-          Müşteri Memnuniyeti
+          Yorumlar
         </a>
       </li>
       <li>
         <a
           href="#iletisim"
-          class="iletisim-btn rounded-(--radius-btn) px-4 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
+          class="iletisim-btn rounded-(--radius-btn) px-3 lg:px-3.5 py-2 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
         >
           İletişim
         </a>
@@ -129,6 +167,14 @@ import { allCollections } from "../data/collections";
             class="block rounded-(--radius-btn) px-4 py-2.5 text-sm font-medium text-stone-300 transition-colors hover:bg-white/5 hover:text-[#E4CD8C]"
           >
             Ürün Kataloğu
+          </a>
+        </li>
+        <li>
+          <a
+            href="/catalog/?filter=ipek"
+            class="block rounded-(--radius-btn) px-4 py-2.5 text-sm font-semibold text-[#E4CD8C] transition-colors hover:bg-white/5 hover:text-[#f3e1b3]"
+          >
+            İpek Serisi
           </a>
         </li>
         <li>

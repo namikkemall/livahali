@@ -5,6 +5,7 @@ export const vogueCollection: Category = {
   title: "VOGUE Serisi",
   description: "Premium catalog items extracted automatically.",
   brand: 'karmen',
+  isSilk: true,
   coverImage: "",
   products: [
   {
@@ -429,6 +430,53 @@ export const vogueCollection: Category = {
         "colorName": "Görsel 6",
         "colorHex": "#7F8C8D",
         "imagePath": "/images/products/vogue/voguevg008z/voguevg008z_6.webp"
+      }
+    ]
+  },
+  {
+    "id": "vogue-vg006g",
+    "name": "VOGUE VG006G",
+    "description": "VOGUE VG006G premium carpet model.",
+    "tags": [
+      "%100 Akrilik",
+      "Kolay Temizlenir"
+    ],
+    "variants": [
+      {
+        "id": "vogue-vg006g-v1",
+        "colorName": "Görsel 1",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/vogue/vogue-vg006g/vogue-vg006g_1.webp"
+      },
+      {
+        "id": "vogue-vg006g-v2",
+        "colorName": "Görsel 2",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/vogue/vogue-vg006g/vogue-vg006g_2.webp"
+      },
+      {
+        "id": "vogue-vg006g-v3",
+        "colorName": "Görsel 3",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/vogue/vogue-vg006g/vogue-vg006g_3.webp"
+      },
+      {
+        "id": "vogue-vg006g-v4",
+        "colorName": "Görsel 4",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/vogue/vogue-vg006g/vogue-vg006g_4.webp"
+      },
+      {
+        "id": "vogue-vg006g-v5",
+        "colorName": "Görsel 5",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/vogue/vogue-vg006g/vogue-vg006g_5.webp"
+      },
+      {
+        "id": "vogue-vg006g-v6",
+        "colorName": "Görsel 6",
+        "colorHex": "#7F8C8D",
+        "imagePath": "/images/products/vogue/vogue-vg006g/vogue-vg006g_6.webp"
       }
     ]
   }

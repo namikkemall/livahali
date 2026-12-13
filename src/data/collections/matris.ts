@@ -3,6 +3,7 @@ import type { Category } from "../catalog";
 export const matrisCollection: Category = {
   id: "matris",
   brand: 'karmen',
+  isSilk: true,
   title: "MATRIS Serisi",
   description: "Premium catalog items extracted automatically.",
   products: [

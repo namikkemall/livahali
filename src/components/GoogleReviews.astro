@@ -1,0 +1,237 @@
+---
+/**
+ * GoogleReviews.astro — Paginated Customer Reviews & Store Gallery
+ * Displays Google Maps rating, total review count, and an interactive rotating
+ * 3-card showcase across recent 5-star reviews from src/data/reviews.json
+ * with dynamic client-side Turkish relative dates.
+ */
+import reviewsData from "../data/reviews.json";
+
+interface Props {
+  galleryPhotos: string[];
+}
+
+const { galleryPhotos } = Astro.props;
+
+function formatFallbackRelative(isoDate: string): string {
+  const diffDays = Math.max(1, Math.floor((Date.now() - new Date(isoDate).getTime()) / 86400000));
+  if (diffDays < 7) return `${diffDays} gün önce`;
+  if (diffDays < 30) return `${Math.floor(diffDays / 7)} hafta önce`;
+  if (diffDays < 365) return `${Math.floor(diffDays / 30)} ay önce`;
+  return `${Math.floor(diffDays / 365)} yıl önce`;
+}
+
+// Group reviews into pages of 3
+const PAGE_SIZE = 3;
+const reviewPages: typeof reviewsData.reviews[] = [];
+for (let i = 0; i < reviewsData.reviews.length; i += PAGE_SIZE) {
+  reviewPages.push(reviewsData.reviews.slice(i, i + PAGE_SIZE));
+}
+---
+
+<section id="memnuniyet" class="bg-surface py-12 sm:py-16">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+      <!-- Left: Reviews -->
+      <div id="reviews-showcase" class="min-w-0">
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-5">
+          <div class="flex items-center gap-3.5">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-outline bg-white shadow-xs">
+              <img src="/images/logos/google-maps.svg" alt="Google Maps" class="h-6 w-6 object-contain" />
+            </div>
+            <div>
+              <h2 class="text-xl font-extrabold text-on-surface sm:text-2xl">Müşteri Yorumları</h2>
+              <div class="mt-0.5 flex flex-wrap items-center gap-2">
+                <span class="text-base font-extrabold text-on-surface">{reviewsData.rating.toFixed(1)}</span>
+                <div class="flex text-amber-400">
+                  {Array.from({ length: 5 }).map(() => (
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                  ))}
+                </div>
+                <span class="whitespace-nowrap text-xs sm:text-sm font-medium text-on-surface-muted">
+                  ({reviewsData.totalReviews} Google yorumu)
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <a
+            href={reviewsData.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded border border-outline bg-surface-dim px-3.5 py-2 text-xs font-bold tracking-wide text-on-surface uppercase transition-colors hover:border-accent hover:text-accent"
+          >
+            Tüm Yorumlar ({reviewsData.totalReviews}) →
+          </a>
+        </div>
+
+        <!-- Paginated Review Pages -->
+        <div class="relative">
+          {reviewPages.map((group, pageIdx) => (
+            <div
+              class={`review-page flex flex-col gap-3.5 transition-opacity duration-300 ${pageIdx === 0 ? "opacity-100" : "hidden opacity-0"}`}
+              data-review-page={pageIdx}
+            >
+              {group.map((review) => (
+                <div class="rounded-lg border border-outline bg-white p-4 sm:p-5 shadow-xs transition-colors hover:border-outline-hover">
+                  <div class="mb-2.5 flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-3">
+                      <div class={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold ${review.color}`}>
+                        {review.initial}
+                      </div>
+                      <div>
+                        <h3 class="text-sm font-bold text-on-surface">{review.name}</h3>
+                        <time
+                          datetime={review.publishedAt}
+                          data-published-at={review.publishedAt}
+                          class="review-relative-time text-xs text-on-surface-muted"
+                        >
+                          {formatFallbackRelative(review.publishedAt)}
+                        </time>
+                      </div>
+                    </div>
+                    <div class="flex text-amber-400 shrink-0">
+                      {Array.from({ length: review.rating }).map(() => (
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                  </div>
+                  <p class="text-sm leading-relaxed text-on-surface-muted">
+                    "{review.text}"
+                  </p>
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+
+        <!-- Pagination Controls -->
+        {reviewPages.length > 1 && (
+          <div class="mt-4 flex items-center justify-between pt-1">
+            <div class="flex items-center gap-2">
+              {reviewPages.map((_, idx) => (
+                <button
+                  type="button"
+                  class={`review-dot h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === 0 ? "w-6 bg-accent" : "w-2 bg-outline-hover hover:bg-accent/60"}`}
+                  data-review-dot={idx}
+                  aria-label={`Yorum sayfası ${idx + 1}`}
+                />
+              ))}
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="reviews-prev"
+                class="flex h-8 w-8 items-center justify-center rounded border border-outline bg-white text-on-surface transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                aria-label="Önceki yorumlar"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                id="reviews-next"
+                class="flex h-8 w-8 items-center justify-center rounded border border-outline bg-white text-on-surface transition-colors hover:border-accent hover:text-accent cursor-pointer"
+                aria-label="Sonraki yorumlar"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <!-- Right: Photo Gallery (Masonry Style) -->
+      {galleryPhotos.length >= 4 && (
+        <div class="mt-4 grid grid-cols-2 gap-3.5 sm:gap-4 lg:mt-0">
+          <div class="flex flex-col gap-3.5 sm:gap-4 pt-6 sm:pt-8">
+            <img src={galleryPhotos[0]} alt="Liva Halı Mağaza" class="h-44 w-full rounded-xl object-cover shadow-sm sm:h-64" loading="lazy" />
+            <img src={galleryPhotos[1]} alt="Liva Halı Mağaza" class="h-56 w-full rounded-xl object-cover shadow-sm sm:h-80" loading="lazy" />
+          </div>
+          <div class="flex flex-col gap-3.5 sm:gap-4">
+            <img src={galleryPhotos[2]} alt="Liva Halı Mağaza" class="h-56 w-full rounded-xl object-cover shadow-sm sm:h-80" loading="lazy" />
+            <img src={galleryPhotos[3]} alt="Liva Halı Mağaza" class="h-44 w-full rounded-xl object-cover shadow-sm sm:h-64" loading="lazy" />
+          </div>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const rtf = typeof Intl !== "undefined" && Intl.RelativeTimeFormat
+      ? new Intl.RelativeTimeFormat("tr", { numeric: "auto" })
+      : null;
+
+    if (rtf) {
+      document.querySelectorAll<HTMLElement>(".review-relative-time[data-published-at]").forEach((el) => {
+        const iso = el.getAttribute("data-published-at");
+        if (!iso) return;
+        const ts = Date.parse(iso);
+        if (Number.isNaN(ts)) return;
+        const diffSec = Math.round((ts - Date.now()) / 1000);
+        const absDays = Math.abs(diffSec) / 86400;
+
+        if (absDays < 1) el.textContent = "bugün";
+        else if (absDays < 7) el.textContent = rtf.format(Math.round(diffSec / 86400), "day");
+        else if (absDays < 30) el.textContent = rtf.format(Math.round(diffSec / (86400 * 7)), "week");
+        else if (absDays < 365) el.textContent = rtf.format(Math.round(diffSec / (86400 * 30)), "month");
+        else el.textContent = rtf.format(Math.round(diffSec / (86400 * 365)), "year");
+      });
+    }
+
+    const pages = document.querySelectorAll<HTMLElement>(".review-page");
+    const dots = document.querySelectorAll<HTMLElement>(".review-dot");
+    const prevBtn = document.getElementById("reviews-prev");
+    const nextBtn = document.getElementById("reviews-next");
+    const container = document.getElementById("reviews-showcase");
+
+    if (pages.length > 1) {
+      let activeIdx = 0;
+      let timer: any = null;
+
+      const showPage = (idx: number) => {
+        activeIdx = (idx + pages.length) % pages.length;
+        pages.forEach((p, i) => {
+          if (i === activeIdx) {
+            p.classList.remove("hidden", "opacity-0");
+            p.classList.add("opacity-100");
+          } else {
+            p.classList.add("hidden", "opacity-0");
+            p.classList.remove("opacity-100");
+          }
+        });
+        dots.forEach((d, i) => {
+          if (i === activeIdx) {
+            d.classList.add("w-6", "bg-accent");
+            d.classList.remove("w-2", "bg-outline-hover");
+          } else {
+            d.classList.remove("w-6", "bg-accent");
+            d.classList.add("w-2", "bg-outline-hover");
+          }
+        });
+      };
+
+      const startTimer = () => {
+        clearInterval(timer);
+        timer = setInterval(() => showPage(activeIdx + 1), 7000);
+      };
+
+      prevBtn?.addEventListener("click", () => { showPage(activeIdx - 1); startTimer(); });
+      nextBtn?.addEventListener("click", () => { showPage(activeIdx + 1); startTimer(); });
+      dots.forEach((dot, i) => dot.addEventListener("click", () => { showPage(i); startTimer(); }));
+
+      container?.addEventListener("mouseenter", () => clearInterval(timer));
+      container?.addEventListener("mouseleave", startTimer);
+      startTimer();
+    }
+  });
+</script>

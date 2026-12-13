@@ -12,6 +12,7 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SatenSpecs from "../../../components/SatenSpecs.astro";
 import KarmenSpecs from "../../../components/KarmenSpecs.astro";
+import PromoStrip from "../../../components/PromoStrip.astro";
 import { allCollections } from "../../../data/collections";
 import type { Category, Product } from "../../../data/catalog";
 import karmenDetails from "../../../data/karmen-details.json";
@@ -375,6 +376,8 @@ const jsonLdBreadcrumb = {
             </svg>
             Telefonla Ara
           </a>
+
+          <PromoStrip compact={true} />
         </div>
       </div>
     </div>

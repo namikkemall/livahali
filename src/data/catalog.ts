@@ -33,6 +33,7 @@ export interface Category {
   title: string;
   description: string;
   brand: 'karmen' | 'saten';
+  isSilk?: boolean; // True for İpek Serisi collections (Matris, Viskona, Diamente, Etro, Imperial Luxe, Vogue, Cosmos)
   coverImage?: string; // Optional: Override the default cover photo (which is the first product's photo)
   products: Product[];
 }

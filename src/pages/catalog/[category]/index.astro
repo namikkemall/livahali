@@ -74,10 +74,15 @@ const productTags = category.products[0]?.tags || [];
 
     <!-- ── Category header ── -->
     <header class="mb-10">
-      <div class="flex items-center gap-3 mb-2">
+      <div class="flex flex-wrap items-center gap-3 mb-2">
         <h1 class="text-3xl font-extrabold text-on-surface sm:text-4xl">
           {category.title}
         </h1>
+        {category.isSilk && (
+          <span class="inline-flex items-center rounded border border-[#9F8246]/50 bg-[#161412] px-3 py-1 text-xs font-bold tracking-wider text-[#E4CD8C] uppercase">
+            İpek Serisi
+          </span>
+        )}
         <a
           href={`/catalog/?filter=${category.brand}`}
           class={`rounded-lg px-3 py-2 border transition-all hover:border-accent/60 ${category.brand === 'saten' ? 'bg-accent/25 border-accent/30' : 'bg-surface border-outline'}`}

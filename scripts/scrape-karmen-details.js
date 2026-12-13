@@ -77,9 +77,8 @@ async function loadKarmenCollections() {
     const productIds = [];
     const idRegex = /"id":\s*"([^"]+)"/g;
     let match;
-    let isFirst = true;
     while ((match = idRegex.exec(content)) !== null) {
-      if (isFirst) { isFirst = false; continue; } // skip collection-level id
+      if (match[1] === collectionSlug) continue; // skip collection-level id if quoted
       // Skip variant IDs (they contain -v1, -v2, etc.)
       if (/-v\d+$/.test(match[1])) continue;
       productIds.push(match[1]);
@@ -289,16 +288,18 @@ async function main() {
           
           // Collect all product URLs from the page
           const pageUrls = await collectionPage.evaluate((slug) => {
+            const firstWord = slug.split('-')[0];
+            const noHyphen = slug.replace(/-/g, '');
             return Array.from(document.querySelectorAll('a'))
               .map(a => (a.href || '').split('?')[0])
-              .filter(href => href && href.startsWith('https://karmenhali.com/') && href.includes(`/${slug}-`));
+              .filter(href => href && href.startsWith('https://karmenhali.com/') && (href.includes(`/${slug}-`) || href.includes(`/${firstWord}-`) || href.includes(`/${noHyphen}-`)));
           }, collection.slug);
           
           if (pageUrls.length > 0) {
             console.log(`   🔗 Koleksiyon sayfasında ${pageUrls.length} ürün URL'si bulundu.`);
             for (const url of pageUrls) {
-              // Extract the slug part (without trailing numeric id)
-              const slug = url.split('/').pop().replace(/-\d+$/, '');
+              // Extract the slug part (without trailing numeric id or trailing hyphen)
+              const slug = url.split('/').pop().replace(/-\d+$/, '').replace(/-+$/, '');
               productUrlMap[slug] = url;
             }
             break; // Found URLs, stop trying

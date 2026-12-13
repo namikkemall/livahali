@@ -5,6 +5,7 @@ export const etroCollection: Category = {
   title: "ETRO Serisi",
   description: "Premium catalog items extracted automatically.",
   brand: 'karmen',
+  isSilk: true,
   coverImage: "",
   products: [
   {
